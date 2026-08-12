@@ -16,7 +16,7 @@ export default function DiscoveryView() {
         console.log("Fetching real data from Backend..."); // Debugging log
         
         // Yeh line aapke backend se real data layegi
-        const response = await fetch(`http://localhost:5000/api/temples?${searchParams.toString()}`);
+        const response = await fetch(`https://aaradhya-backend-6e1e.onrender.com/api/temples?${searchParams.toString()}`);
         
         if (!response.ok) {
           throw new Error('Failed to fetch temples. Backend connection issue.');

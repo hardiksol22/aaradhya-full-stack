@@ -18,7 +18,7 @@ export default function TempleDetailView() {
       setLoading(true);
       try {
         // 1. Express backend ke endpoint par GET request
-        const response = await fetch(`http://localhost:5000/api/temples/${id}`);
+        const response = await fetch(`https://aaradhya-backend-6e1e.onrender.com/api/temples/${id}`);
         if (!response.ok) {
           throw new Error('Temple not found or server error');
         }
@@ -28,7 +28,7 @@ export default function TempleDetailView() {
 
         // 2. Agar user logged in hai, toh check karein ki kya yeh mandir pehle se saved hai
         if (token) {
-          const savedRes = await fetch('http://localhost:5000/api/users/saved', {
+          const savedRes = await fetch('https://aaradhya-backend-6e1e.onrender.com/api/users/saved', {
             headers: { Authorization: `Bearer ${token}` }
           });
           if (savedRes.ok) {
@@ -59,7 +59,7 @@ export default function TempleDetailView() {
     setSaveLoading(true);
     try {
       const endpoint = isSaved ? '/remove' : '/save';
-      const response = await fetch(`http://localhost:5000/api/users${endpoint}`, {
+      const response = await fetch(`https://aaradhya-backend-6e1e.onrender.com/api/users${endpoint}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

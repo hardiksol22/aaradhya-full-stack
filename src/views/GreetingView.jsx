@@ -29,7 +29,7 @@ export default function GreetingView() {
     const endpoint = isLogin ? '/login' : '/register';
     
     try {
-      const response = await fetch(`http://localhost:5000/api/auth${endpoint}`, {
+      const response = await fetch(`https://aaradhya-backend-6e1e.onrender.com/api/auth${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)

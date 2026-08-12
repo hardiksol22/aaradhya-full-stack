@@ -16,7 +16,7 @@ export default function AuthView() {
     setError('');
     const endpoint = isLogin ? '/login' : '/register';
     // Update the URL below if you are using your live Render link!
-    const baseUrl = 'http://localhost:5000/api/auth'; 
+    const baseUrl = 'https://aaradhya-backend-6e1e.onrender.com/api/auth'; 
 
     try {
       const response = await fetch(`${baseUrl}${endpoint}`, {

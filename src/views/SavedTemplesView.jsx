@@ -21,7 +21,7 @@ export default function SavedTemplesView() {
     const fetchSavedTemples = async () => {
       try {
         // Backend se secure data fetch kar rahe hain
-        const response = await fetch('http://localhost:5000/api/users/saved', {
+        const response = await fetch('https://aaradhya-backend-6e1e.onrender.com/api/users/saved', {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',
