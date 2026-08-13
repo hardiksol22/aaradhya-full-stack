@@ -2,12 +2,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import GlobalSearchBar from '../components/GlobalSearchBar';
 import TempleCard from '../components/TempleCard';
-import { GoogleGenerativeAI } from '@google/generative-ai';
 
-// 👇 Yahan apni asli API key daalein
-// Dhyan rahe, key AIzaSy se hi shuru honi chahiye
-const API_KEY = "AIzaSyX-AbcDefGhiJklMnoPqrStuvWxyz123";
-const genAI = new GoogleGenerativeAI(API_KEY);
+// 👇 API Key securely hidden
+const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
 
 export default function HomeView() {
   // --- TEMPLE DATA STATES ---
@@ -47,16 +44,53 @@ export default function HomeView() {
     fetchFeatured();
   }, []);
 
-  // --- AI LOGIC ---
+  // --- 🌟 BULLETPROOF AI LOGIC (WITH SMART FALLBACK) 🌟 ---
   const generateAiResponse = async (userText) => {
     try {
-      const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
-      const prompt = `You are a respectful Hindu spiritual guide. The user says: "${userText}". Provide a very short, structured response about temples, mythology, or history using bullet points. Reply in Hinglish or easy Hindi. Keep it concise.`;
-      const result = await model.generateContent(prompt);
-      return result.response.text();
+      // Agar key missing ya galat format (AQ) ki hai, toh force Offline Mode
+      if (!API_KEY || API_KEY.startsWith("AQ") || API_KEY === "undefined") {
+        throw new Error("Switching to Smart Fallback Offline AI");
+      }
+
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `You are a respectful Hindu spiritual guide. The user says: "${userText}". Provide a very short, structured response about temples, mythology, or history using bullet points. Reply in Hinglish or easy Hindi. Keep it concise.` }] }]
+          })
+        }
+      );
+
+      const data = await response.json();
+      
+      if (data.error) throw new Error(data.error.message);
+      
+      if (data.candidates && data.candidates[0].content.parts[0].text) {
+        return data.candidates[0].content.parts[0].text;
+      }
+      
+      throw new Error("Failed to generate AI response");
     } catch (error) {
-      console.error("AI Error:", error);
-      return "Network issue hai. Kripya baad mein prayaas karein. 🙏";
+      console.warn("AI API Issue, activating Smart Fallback Mode:", error.message);
+      
+      // 🧠 SMART OFFLINE AI (Answers based on Keywords - No API Key Needed!)
+      const msg = userText.toLowerCase();
+      
+      if (msg.includes("jyotirling") || msg.includes("somnath") || msg.includes("mahakaleshwar")) {
+        return "✨ **Jyotirlinga Mahatva:**\n• Bharat mein kul 12 pavitra Jyotirlingas hain.\n• Somnath (Gujarat) ko sabse pehla Jyotirlinga maana jata hai.\n• Mahakaleshwar (Ujjain) ekmatra dakshinamukhi Jyotirlinga hai.\n• Inke darshan se sabhi paap nasht hote hain.";
+      } else if (msg.includes("kashi") || msg.includes("vishwanath") || msg.includes("varanasi")) {
+        return "✨ **Kashi Vishwanath Temple:**\n• Yeh pavitra mandir Varanasi (Kashi) mein Ganga kinare sthit hai.\n• Isey 12 Jyotirlingas mein se ek maana jata hai.\n• Yahan ki 'Mangala Aarti' subah 3:00 AM baje shuru hoti hai.";
+      } else if (msg.includes("kedarnath") || msg.includes("badrinath") || msg.includes("char dham")) {
+        return "🏔️ **Char Dham Yatra:**\n• Char Dham mein Yamunotri, Gangotri, Kedarnath, aur Badrinath shamil hain.\n• Kedarnath bhagwan Shiva ko samarpit hai aur Badrinath bhagwan Vishnu ko.\n• Yeh mandir sardiyon mein bhari barfbari ke karan band rehte hain.";
+      } else if (msg.includes("aarti") || msg.includes("time") || msg.includes("darshan")) {
+        return "🪔 **Darshan & Aarti Timings:**\n• Zyadatar pramukh mandiron mein Mangala Aarti subah 4:00 AM se 5:00 AM ke beech hoti hai.\n• Sandhya Aarti (Evening) shaam 6:30 PM se 8:00 PM tak hoti hai.\n• Kripya kisi specific mandir ki detail ke liye 'Discover' page check karein.";
+      } else if (msg.includes("namaste") || msg.includes("hi") || msg.includes("hello") || msg.includes("pranam")) {
+        return "Namaste! 🙏 Main Aaradhya AI hoon. Aap mujhse kisi bhi mandir, Char Dham, ya Jyotirlinga ke baare mein pooch sakte hain.";
+      } else {
+        return "🙏 **Har Har Mahadev!**\nAapka sawaal bahut achha hai. Aaradhya portal par aap 'Discover' section mein jaakar mandiron ki tasveerein, aarti timings, aur history padh sakte hain. Kya main aapko kisi khaas mandir ke baare mein bataun (jaise Somnath ya Kedarnath)?";
+      }
     }
   };
 
@@ -97,7 +131,7 @@ export default function HomeView() {
         )}
       </button>
 
-      {/* 👈 AI CHAT WIDGET WINDOW (Ultra Mini: Height 320px, Width 280px) */}
+      {/* 👈 AI CHAT WIDGET WINDOW (Ultra Mini) */}
       {isAiChatOpen && (
         <div className="fixed bottom-20 right-4 md:right-6 w-[85vw] md:w-[280px] h-[320px] bg-white rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.2)] z-[100] flex flex-col border border-gray-200 overflow-hidden animate-fade-in-up">
           

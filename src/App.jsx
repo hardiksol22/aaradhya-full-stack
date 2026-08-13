@@ -10,6 +10,7 @@ const DiscoveryView = lazy(() => import('./views/DiscoveryView'));
 const TempleDetailView = lazy(() => import('./views/TempleDetailView'));
 const SavedTemplesView = lazy(() => import('./views/SavedTemplesView'));
 const AartiView = lazy(() => import('./views/AartiView'));
+const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
 
 // Wrapper for Navbar & Footer so they don't show on the Greeting/Login page
 function Layout({ children }) {

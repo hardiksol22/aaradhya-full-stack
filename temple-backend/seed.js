@@ -99,14 +99,14 @@ const sampleTemples = [
     name: 'Arunachalesvara Temple', state: 'Tamil Nadu', city: 'Thiruvannamalai', deity: 'Lord Shiva (Fire)', 
     category: 'Panch Bhoota Sthalas, South Indian Temples, Top 100 Famous Temples', 
     history: 'Represents the Fire element.', 
-    imageUrl: '/panchbhoota.jpg', timings: [{ event: 'Darshan', time: '05:00 AM - 09:30 PM' }], 
+    imageUrl: '/arunachalesvara.jpg', timings: [{ event: 'Darshan', time: '05:00 AM - 09:30 PM' }], 
     guidelines: ['Girivalam path crowded on full moon.'], facilities: ['Free Meals'], location: { type: 'Point', coordinates: [79.0677, 11.2300] } 
   },
   { 
     name: 'Thillai Nataraja Temple', state: 'Tamil Nadu', city: 'Chidambaram', deity: 'Lord Shiva (Sky)', 
     category: 'Panch Bhoota Sthalas, South Indian Temples, Top 100 Famous Temples', 
     history: 'Represents Sky element with Shiva in Nataraja form.', 
-    imageUrl: '/panchbhoota.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 10:00 PM' }], 
+    imageUrl: '/nataraja.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 10:00 PM' }], 
     guidelines: ['No photography in sanctum.'], facilities: ['Guided Tours'], location: { type: 'Point', coordinates: [79.6935, 11.3995] } 
   },
 
@@ -122,7 +122,7 @@ const sampleTemples = [
     name: 'Tirumala Venkateswara Temple', state: 'Andhra Pradesh', city: 'Tirupati', deity: 'Lord Venkateswara', 
     category: 'South Indian Temples, Top 100 Famous Temples', 
     history: 'World-famous hilltop temple of Lord Balaji.', 
-    imageUrl: '/south.jpg', timings: [{ event: 'Sarva Darshan', time: '06:00 AM - 11:30 PM' }], 
+    imageUrl: '/tirumalavenkateswara.jpg', timings: [{ event: 'Sarva Darshan', time: '06:00 AM - 11:30 PM' }], 
     guidelines: ['Strict traditional dress code.'], facilities: ['Free Meals', 'Tonsuring Halls'], location: { type: 'Point', coordinates: [79.3475, 13.6833] } 
   },
   { 
