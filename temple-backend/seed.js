@@ -143,35 +143,35 @@ const sampleTemples = [
     name: 'Sri Ranganathaswamy Temple', state: 'Tamil Nadu', city: 'Srirangam', deity: 'Lord Ranganatha', 
     category: 'South Indian Temples, Top 100 Famous Temples', 
     history: 'One of the largest functioning Hindu temple complexes in the world.', 
-    imageUrl: '/south.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 09:00 PM' }], 
+    imageUrl: '/ranganathaswamy.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 09:00 PM' }], 
     guidelines: ['Traditional attire compulsory.'], facilities: ['Battery Cars'], location: { type: 'Point', coordinates: [78.6965, 10.8624] } 
   },
   { 
     name: 'Bankey Bihari Temple', state: 'Uttar Pradesh', city: 'Vrindavan', deity: 'Lord Krishna', 
     category: 'North Indian Temples, Top 100 Famous Temples', 
     history: 'Revered shrine in Vrindavan established by Swami Haridas.', 
-    imageUrl: '/north.jpg', timings: [{ event: 'Darshan', time: '07:45 AM - 12:00 PM, 05:30 PM - 09:30 PM' }], 
+    imageUrl: '/bankebihari.jpg', timings: [{ event: 'Darshan', time: '07:45 AM - 12:00 PM, 05:30 PM - 09:30 PM' }], 
     guidelines: ['Darshan given through intermittent curtains.'], facilities: ['Shoe Stand'], location: { type: 'Point', coordinates: [77.7006, 27.5815] } 
   },
   { 
     name: 'Krishna Janmabhoomi Temple', state: 'Uttar Pradesh', city: 'Mathura', deity: 'Lord Krishna', 
     category: 'North Indian Temples, Top 100 Famous Temples', 
     history: 'Birthplace complex of Lord Krishna.', 
-    imageUrl: '/north.jpg', timings: [{ event: 'Darshan', time: '05:00 AM - 09:30 PM' }], 
+    imageUrl: '/krishnajanmabhoomi.jpg', timings: [{ event: 'Darshan', time: '05:00 AM - 09:30 PM' }], 
     guidelines: ['High security; deposit items in lockers.'], facilities: ['Security Lockers'], location: { type: 'Point', coordinates: [77.6698, 27.5050] } 
   },
   { 
     name: 'Shree Ram Janmabhoomi Mandir', state: 'Uttar Pradesh', city: 'Ayodhya', deity: 'Lord Ram', 
     category: 'North Indian Temples, Top 100 Famous Temples', 
     history: 'Birthplace temple of Lord Ram built in traditional Nagara style.', 
-    imageUrl: '/north.jpg', timings: [{ event: 'Darshan', time: '07:00 AM - 07:00 PM' }], 
+    imageUrl: '/shreeramjanmabhoomi.jpg', timings: [{ event: 'Darshan', time: '07:00 AM - 07:00 PM' }], 
     guidelines: ['Strict security checks.'], facilities: ['Locker Facility', 'Wheelchairs'], location: { type: 'Point', coordinates: [82.1998, 26.7956] } 
   },
   { 
     name: 'Guruvayur Temple', state: 'Kerala', city: 'Guruvayur', deity: 'Lord Krishna', 
     category: 'South Indian Temples, Top 100 Famous Temples', 
     history: 'Known as Dwarka of the South.', 
-    imageUrl: '/south.jpg', timings: [{ event: 'Darshan', time: '03:00 AM - 09:15 PM' }], 
+    imageUrl: '/guruvayur.jpg', timings: [{ event: 'Darshan', time: '03:00 AM - 09:15 PM' }], 
     guidelines: ['Strict dress code.'], facilities: ['Annadanam'], location: { type: 'Point', coordinates: [76.0395, 10.5946] } 
   },
   { 

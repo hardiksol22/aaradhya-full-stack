@@ -10,7 +10,7 @@ const DiscoveryView = lazy(() => import('./views/DiscoveryView'));
 const TempleDetailView = lazy(() => import('./views/TempleDetailView'));
 const SavedTemplesView = lazy(() => import('./views/SavedTemplesView'));
 const AartiView = lazy(() => import('./views/AartiView'));
-const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
+const AvatarsView = lazy(() => import('./views/AvatarsView'));
 
 // Wrapper for Navbar & Footer so they don't show on the Greeting/Login page
 function Layout({ children }) {
@@ -47,6 +47,7 @@ export default function App() {
             <Route path="/temples/:id" element={<TempleDetailView />} />
             <Route path="/saved" element={<SavedTemplesView />} />
             <Route path="/aarti" element={<AartiView />} />
+            <Route path="/avatars" element={<AvatarsView />} />
           </Routes>
         </Suspense>
       </Layout>

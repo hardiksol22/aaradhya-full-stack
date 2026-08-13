@@ -1,15 +1,26 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 export default function GreetingView() {
   const navigate = useNavigate();
-  const [showAuthModal, setShowAuthModal] = useState(false); // Modal dikhane ke liye state
+  const videoRef = useRef(null);
+  
+  const [showAuthModal, setShowAuthModal] = useState(false);
   const [isLogin, setIsLogin] = useState(true);
   const [formData, setFormData] = useState({ name: '', email: '', password: '' });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  
+  // 👈 Video MUST start muted for Autoplay to work in modern browsers!
+  const [isMuted, setIsMuted] = useState(true);
 
-  // Agar user pehle se logged in hai, toh seedha Home par bhej do
+  // Video ki audio state control
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.muted = isMuted;
+    }
+  }, [isMuted]);
+
   useEffect(() => {
     const token = localStorage.getItem('token');
     if (token) {
@@ -29,7 +40,7 @@ export default function GreetingView() {
     const endpoint = isLogin ? '/login' : '/register';
     
     try {
-      const response = await fetch(`https://aaradhya-backend-6e1e.onrender.com/api/auth${endpoint}`, {
+      const response = await fetch(`http://localhost:5000/api/auth${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
@@ -40,15 +51,13 @@ export default function GreetingView() {
       if (!response.ok) throw new Error(data.message);
 
       if (isLogin) {
-        // Login Successful -> Save Token & Redirect to Home
         localStorage.setItem('token', data.token);
         localStorage.setItem('userName', data.user.name);
         window.location.href = '/home'; 
       } else {
-        // Signup Successful -> Switch to Login
         alert('Registration Successful! Please login to continue.');
         setIsLogin(true);
-        setFormData({ ...formData, password: '' }); // Clear password for security
+        setFormData({ ...formData, password: '' });
       }
     } catch (err) {
       setError(err.message);
@@ -58,38 +67,53 @@ export default function GreetingView() {
   };
 
   return (
-    <div className="min-h-screen relative flex items-center justify-center bg-gray-900 overflow-hidden font-sans">
+    <div className="min-h-screen relative flex items-center justify-center bg-black overflow-hidden font-sans">
       
-      {/* Background Image & Overlay */}
+      {/* 🌟 CUSTOM VIDEO BACKGROUND 🌟 */}
       <div className="absolute inset-0 z-0">
-        <img 
-          src="https://images.unsplash.com/photo-1599839619722-39751411ea63?q=80&w=1920" 
-          alt="Temple Background" 
-          className="w-full h-full object-cover opacity-30 mix-blend-overlay"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-gray-900/40 via-amber-900/40 to-gray-900/80"></div>
+        <video 
+          ref={videoRef}
+          autoPlay 
+          loop 
+          muted={isMuted} /* 👈 Yeh property bohot zaroori hai autoplay ke liye */
+          playsInline
+          className="w-full h-full object-cover"
+        >
+          <source src="/Aaradhya_Cute_Baby_Greeting_10sec.mp4" type="video/mp4" />
+          <img 
+            src="https://images.unsplash.com/photo-1599839619722-39751411ea63?q=80&w=1920" 
+            alt="Temple Background" 
+            className="w-full h-full object-cover"
+          />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-transparent pointer-events-none"></div>
       </div>
 
-      {/* 👈 CORNER LOGIN NAVIGATION */}
-      <div className="absolute top-0 right-0 w-full p-6 flex justify-end z-20">
+      {/* 👈 TOP NAVIGATION BAR (Mute Button on Left, Login on Right) */}
+      <div className="absolute top-0 left-0 w-full p-6 flex justify-between items-center z-20">
+        
+        {/* Left Side: Mute/Unmute Button */}
         <button 
-          onClick={() => { setShowAuthModal(true); setIsLogin(true); setError(''); }} 
+          onClick={() => setIsMuted(!isMuted)}
+          className="bg-black/50 hover:bg-black/70 text-white w-12 h-12 rounded-full flex items-center justify-center text-xl backdrop-blur-md border border-white/20 transition-all shadow-lg hover:scale-105"
+          title={isMuted ? "Unmute Audio" : "Mute Audio"}
+        >
+          {isMuted ? '🔇' : '🔊'}
+        </button>
+
+        {/* Right Side: Login Button */}
+        <button 
+          onClick={() => { 
+            setShowAuthModal(true); 
+            setIsLogin(true); 
+            setError(''); 
+            setIsMuted(true); // 👈 Login pe click karte hi video aawaz band (MUTE) ho jayegi!
+          }} 
           className="bg-amber-600/90 hover:bg-amber-500 text-white px-6 py-2.5 rounded-full font-bold transition-all shadow-lg hover:shadow-[0_0_20px_rgba(245,158,11,0.5)] flex items-center gap-2 backdrop-blur-sm border border-amber-500/50"
         >
           <span>🔒</span> Login
         </button>
-      </div>
 
-      {/* FULL PAGE NAMASTE GREETING */}
-      <div className="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center">
-        <span className="text-8xl md:text-9xl mb-4 block drop-shadow-[0_0_30px_rgba(245,158,11,0.3)] transform transition-transform hover:scale-110 duration-500">🙏</span>
-        <h1 className="text-6xl md:text-8xl font-extrabold mb-6 tracking-tight text-white drop-shadow-2xl">
-          Namaste
-        </h1>
-        <p className="text-xl md:text-2xl font-light text-amber-100 max-w-2xl mx-auto drop-shadow-md leading-relaxed">
-          Welcome to <strong className="font-bold text-white text-3xl mx-1">Aaradhya</strong>. <br/> 
-          <span className="text-lg mt-3 block opacity-90">Your digital gateway to the divine heritage and spiritual sanctuaries of India.</span>
-        </p>
       </div>
 
       {/* 👈 AUTHENTICATION MODAL (POPUP) */}
