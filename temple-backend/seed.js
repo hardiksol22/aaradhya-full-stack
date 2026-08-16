@@ -178,35 +178,35 @@ const sampleTemples = [
     name: 'Udupi Sri Krishna Temple', state: 'Karnataka', city: 'Udupi', deity: 'Lord Krishna', 
     category: 'South Indian Temples, Top 100 Famous Temples', 
     history: 'Famous for Kanakana Kindi window darshan.', 
-    imageUrl: '/south.jpg', timings: [{ event: 'Darshan', time: '04:00 AM - 09:00 PM' }], 
+    imageUrl: '/udupi.jpg', timings: [{ event: 'Darshan', time: '04:00 AM - 09:00 PM' }], 
     guidelines: ['Men must remove shirts.'], facilities: ['Free Meals'], location: { type: 'Point', coordinates: [74.7523, 13.3415] } 
   },
   { 
     name: 'Sree Padmanabhaswamy Temple', state: 'Kerala', city: 'Thiruvananthapuram', deity: 'Lord Vishnu', 
     category: 'South Indian Temples, Top 100 Famous Temples', 
     history: 'Famous Vishnu shrine in Anantha Shayana posture.', 
-    imageUrl: '/south.jpg', timings: [{ event: 'Darshan', time: '03:30 AM - 07:20 PM' }], 
+    imageUrl: '/padmanabhaswamy.jpg', timings: [{ event: 'Darshan', time: '03:30 AM - 07:20 PM' }], 
     guidelines: ['Strict traditional dress code.'], facilities: ['Cloak Room'], location: { type: 'Point', coordinates: [76.9436, 8.4830] } 
   },
   { 
     name: 'Vitthal-Rukmini Temple', state: 'Maharashtra', city: 'Pandharpur', deity: 'Lord Vitthal', 
     category: 'West Indian Temples, Top 100 Famous Temples', 
     history: 'Main center of Warkari sect devotion.', 
-    imageUrl: '/west.jpg', timings: [{ event: 'Darshan', time: '04:00 AM - 11:00 PM' }], 
+    imageUrl: '/vitthal.jpg', timings: [{ event: 'Darshan', time: '04:00 AM - 11:00 PM' }], 
     guidelines: ['Pad-sparsha darshan available.'], facilities: ['Annachhatra'], location: { type: 'Point', coordinates: [17.6775, 75.3283] } 
   },
   { 
     name: 'Simhachalam Temple', state: 'Andhra Pradesh', city: 'Visakhapatnam', deity: 'Lord Varaha Narasimha', 
     category: 'South Indian Temples, Top 100 Famous Temples', 
     history: '11th-century temple for Varaha Narasimha avatar.', 
-    imageUrl: '/south.jpg', timings: [{ event: 'Darshan', time: '07:00 AM - 09:00 PM' }], 
+    imageUrl: '/simhachalam.jpg', timings: [{ event: 'Darshan', time: '07:00 AM - 09:00 PM' }], 
     guidelines: ['Dress modestly.'], facilities: ['Cloak Room'], location: { type: 'Point', coordinates: [83.2505, 17.7663] } 
   },
   { 
     name: 'Yadadri Lakshmi Narasimha Temple', state: 'Telangana', city: 'Yadadri', deity: 'Lord Lakshmi Narasimha', 
     category: 'South Indian Temples, Top 100 Famous Temples', 
     history: 'Renovated black granite hilltop shrine.', 
-    imageUrl: '/south.jpg', timings: [{ event: 'Darshan', time: '04:00 AM - 09:30 PM' }], 
+    imageUrl: '/yadadri.jpg', timings: [{ event: 'Darshan', time: '04:00 AM - 09:30 PM' }], 
     guidelines: ['Traditional attire.'], facilities: ['Annadanam'], location: { type: 'Point', coordinates: [78.9740, 17.5855] } 
 
   },
@@ -244,21 +244,21 @@ const sampleTemples = [
     name: 'Chintpurni Temple', state: 'Himachal Pradesh', city: 'Una', deity: 'Goddess Chhinnamastika', 
     category: '51 Shakti Peethas, Shakti Temples, North Indian Temples, Top 100 Famous Temples', 
     history: 'Revered Shakti Peeth in Una.', 
-    imageUrl: '/north.jpg', timings: [{ event: 'Darshan', time: '04:00 AM - 10:00 PM' }], 
+    imageUrl: '/chintpurni.jpg', timings: [{ event: 'Darshan', time: '04:00 AM - 10:00 PM' }], 
     guidelines: ['Heavy rush on Navratri.'], facilities: ['Lockers'], location: { type: 'Point', coordinates: [76.1311, 31.8062] } 
   },
   { 
     name: 'Naina Devi Temple', state: 'Himachal Pradesh', city: 'Bilaspur', deity: 'Goddess Naina Devi', 
     category: '51 Shakti Peethas, Shakti Temples, North Indian Temples, Top 100 Famous Temples', 
     history: 'Hilltop shrine where Sati’s eyes fell.', 
-    imageUrl: '/north.jpg', timings: [{ event: 'Darshan', time: '05:00 AM - 09:00 PM' }], 
+    imageUrl: '/nainadevi.jpg', timings: [{ event: 'Darshan', time: '05:00 AM - 09:00 PM' }], 
     guidelines: ['Ropeway available.'], facilities: ['Ropeway'], location: { type: 'Point', coordinates: [76.5369, 31.3061] } 
   },
   { 
     name: 'Tripura Sundari', state: 'Tripura', city: 'Udaipur', deity: 'Goddess Tripura Sundari', 
     category: '51 Shakti Peethas, Shakti Temples, East Indian Temples, Top 100 Famous Temples', 
     history: 'Matabari shrine in Udaipur, Tripura.', 
-    imageUrl: '/shakti.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 08:00 PM' }], 
+    imageUrl: '/tripurasundari.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 08:00 PM' }], 
     guidelines: ['Modest attire.'], facilities: ['Parking'], location: { type: 'Point', coordinates: [91.4920, 23.5042] } 
   },
   { 
@@ -272,7 +272,7 @@ const sampleTemples = [
     name: 'Ambaji Temple', state: 'Gujarat', city: 'Banaskantha', deity: 'Amba Mata', 
     category: 'Shakti Temples, West Indian Temples, Top 100 Famous Temples', 
     history: 'Shree Yantra is worshipped instead of idol.', 
-    imageUrl: '/shaktitemples.jpg', timings: [{ event: 'Darshan', time: '07:00 AM - 04:30 PM' }], 
+    imageUrl: '/ambaji.jpg', timings: [{ event: 'Darshan', time: '07:00 AM - 04:30 PM' }], 
     guidelines: ['Gabbar hill ropeway available.'], facilities: ['Free Meals'], location: { type: 'Point', coordinates: [72.8524, 24.3303] } 
   },
   { 
@@ -286,35 +286,35 @@ const sampleTemples = [
     name: 'Chamundeshwari Temple', state: 'Karnataka', city: 'Mysore', deity: 'Goddess Chamundeshwari', 
     category: 'Shakti Temples, South Indian Temples, Top 100 Famous Temples', 
     history: 'Situated on Chamundi Hills overlooking Mysore.', 
-    imageUrl: '/shaktitemples.jpg', timings: [{ event: 'Darshan', time: '07:30 AM - 06:00 PM' }], 
+    imageUrl: '/chamundeshwari.jpg', timings: [{ event: 'Darshan', time: '07:30 AM - 06:00 PM' }], 
     guidelines: ['Accessible by road or 1000 steps.'], facilities: ['Parking'], location: { type: 'Point', coordinates: [76.6732, 12.2738] } 
   },
   { 
     name: 'Kanak Durga Temple', state: 'Andhra Pradesh', city: 'Vijayawada', deity: 'Goddess Kanaka Durga', 
     category: 'Shakti Temples, South Indian Temples, Top 100 Famous Temples', 
     history: 'Hilltop shrine on Indrakeeladri hill.', 
-    imageUrl: '/shaktitemples.jpg', timings: [{ event: 'Darshan', time: '04:00 AM - 10:00 PM' }], 
+    imageUrl: '/kanakdurga.jpg', timings: [{ event: 'Darshan', time: '04:00 AM - 10:00 PM' }], 
     guidelines: ['Heavy rush during Dussehra.'], facilities: ['Annadanam'], location: { type: 'Point', coordinates: [80.6053, 16.5134] } 
   },
   { 
     name: 'Danteshwari Temple', state: 'Chhattisgarh', city: 'Dantewada', deity: 'Goddess Danteshwari', 
     category: 'Central Indian Temples, Shakti Temples, Top 100 Famous Temples', 
     history: '14th-century temple built by Chalukyas.', 
-    imageUrl: '/central.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 07:00 PM' }], 
+    imageUrl: '/danteshwari.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 07:00 PM' }], 
     guidelines: ['Dhoti compulsory for inner sanctum.'], facilities: ['Cloak Room'], location: { type: 'Point', coordinates: [81.3533, 18.8967] } 
   },
   { 
     name: 'Rajrappa Chhinnamasta Temple', state: 'Jharkhand', city: 'Ramgarh', deity: 'Goddess Chhinnamasta', 
     category: 'East Indian Temples, Shakti Temples, Top 100 Famous Temples', 
     history: 'Tantrik style temple at river confluence.', 
-    imageUrl: '/east.jpg', timings: [{ event: 'Darshan', time: '05:30 AM - 08:00 PM' }], 
+    imageUrl: '/rajrappa.jpg', timings: [{ event: 'Darshan', time: '05:30 AM - 08:00 PM' }], 
     guidelines: ['Boating available.'], facilities: ['Parking'], location: { type: 'Point', coordinates: [85.6264, 23.6335] } 
   },
   { 
     name: 'Karni Mata Temple', state: 'Rajasthan', city: 'Deshnoke', deity: 'Goddess Karni Mata', 
     category: 'West Indian Temples, Shakti Temples, Top 100 Famous Temples', 
     history: 'Famous Rat Temple housing over 20,000 black rats.', 
-    imageUrl: '/west.jpg', timings: [{ event: 'Darshan', time: '04:00 AM - 10:00 PM' }], 
+    imageUrl: '/karni_mata.jpg', timings: [{ event: 'Darshan', time: '04:00 AM - 10:00 PM' }], 
     guidelines: ['Spotting white rat is lucky.'], facilities: ['Parking'], location: { type: 'Point', coordinates: [27.7950, 73.3444] } 
   },
 
@@ -323,140 +323,140 @@ const sampleTemples = [
     name: 'Konark Sun Temple', state: 'Odisha', city: 'Konark', deity: 'Surya (Sun God)', 
     category: 'Famous Coastal Temples, East Indian Temples, Top 100 Famous Temples', 
     history: '13th-century chariot-shaped UNESCO World Heritage site.', 
-    imageUrl: '/coastal.jpg', timings: [{ event: 'Visiting Hours', time: '06:00 AM - 08:00 PM' }], 
+    imageUrl: '/konark.jpg', timings: [{ event: 'Visiting Hours', time: '06:00 AM - 08:00 PM' }], 
     guidelines: ['Entry fee applies.'], facilities: ['Museum', 'Light Show'], location: { type: 'Point', coordinates: [86.0945, 19.8876] } 
   },
   { 
     name: 'Modhera Sun Temple', state: 'Gujarat', city: 'Modhera', deity: 'Surya (Sun God)', 
     category: 'West Indian Temples, Top 100 Famous Temples', 
     history: 'Solanki architectural marvel with stepwell.', 
-    imageUrl: '/west.jpg', timings: [{ event: 'Visiting Hours', time: '07:00 AM - 06:00 PM' }], 
+    imageUrl: '/modhera.jpg', timings: [{ event: 'Visiting Hours', time: '07:00 AM - 06:00 PM' }], 
     guidelines: ['No active worship currently.'], facilities: ['Guided Tours'], location: { type: 'Point', coordinates: [23.5838, 71.9950] } 
   },
   { 
     name: 'Akshardham Temple', state: 'Gujarat', city: 'Gandhinagar', deity: 'Lord Swaminarayan', 
     category: 'West Indian Temples, Top 100 Famous Temples', 
     history: 'Pink sandstone complex with water show and gardens.', 
-    imageUrl: '/west.jpg', timings: [{ event: 'Darshan', time: '09:30 AM - 07:30 PM (Closed Mon)' }], 
+    imageUrl: '/akshardham.jpg', timings: [{ event: 'Darshan', time: '09:30 AM - 07:30 PM (Closed Mon)' }], 
     guidelines: ['Electronics strictly prohibited.'], facilities: ['Exhibitions', 'Food Court'], location: { type: 'Point', coordinates: [23.2294, 72.6742] } 
   },
   { 
     name: 'Mahabodhi Temple', state: 'Bihar', city: 'Bodh Gaya', deity: 'Gautama Buddha', 
     category: 'East Indian Temples, Top 100 Famous Temples', 
     history: 'UNESCO site where Buddha attained enlightenment.', 
-    imageUrl: '/east.jpg', timings: [{ event: 'Visiting Hours', time: '05:00 AM - 09:00 PM' }], 
+    imageUrl: '/mahabodhi.jpg', timings: [{ event: 'Visiting Hours', time: '05:00 AM - 09:00 PM' }], 
     guidelines: ['Phones deposited at locker.'], facilities: ['Meditation Park'], location: { type: 'Point', coordinates: [84.9914, 24.6959] } 
   },
   { 
     name: 'Dilwara Temples', state: 'Rajasthan', city: 'Mount Abu', deity: 'Jain Tirthankaras', 
     category: 'West Indian Temples, Top 100 Famous Temples', 
     history: 'World-famous Jain marble carving temples.', 
-    imageUrl: '/west.jpg', timings: [{ event: 'Darshan', time: '12:00 PM - 05:00 PM' }], 
+    imageUrl: '/dilwara.jpg', timings: [{ event: 'Darshan', time: '12:00 PM - 05:00 PM' }], 
     guidelines: ['Strict photography ban.'], facilities: ['Cloak Room'], location: { type: 'Point', coordinates: [24.6083, 72.7225] } 
   },
   { 
     name: 'Khajuraho Group of Monuments', state: 'Madhya Pradesh', city: 'Chhatarpur', deity: 'Lord Shiva & Vishnu', 
     category: 'Central Indian Temples, Top 100 Famous Temples', 
     history: 'UNESCO site famous for Chandela era stone carvings.', 
-    imageUrl: '/central.jpg', timings: [{ event: 'Visiting Hours', time: '08:00 AM - 06:00 PM' }], 
+    imageUrl: '/khajuraho.jpg', timings: [{ event: 'Visiting Hours', time: '08:00 AM - 06:00 PM' }], 
     guidelines: ['Entry fee applies.'], facilities: ['Audio Tour'], location: { type: 'Point', coordinates: [79.9229, 24.8318] } 
   },
   { 
     name: 'Virupaksha Temple', state: 'Karnataka', city: 'Hampi', deity: 'Lord Shiva', 
     category: 'South Indian Temples, Top 100 Famous Temples', 
     history: 'UNESCO heritage site in historic Hampi.', 
-    imageUrl: '/south.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 09:00 PM' }], 
+    imageUrl: '/virupaksha.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 09:00 PM' }], 
     guidelines: ['Wear walking shoes.'], facilities: ['Guides'], location: { type: 'Point', coordinates: [76.4590, 15.3350] } 
   },
   { 
     name: 'Brihadisvara Temple', state: 'Tamil Nadu', city: 'Thanjavur', deity: 'Lord Shiva', 
     category: 'South Indian Temples, Top 100 Famous Temples', 
     history: 'Chola empire UNESCO World Heritage site built in 1010 CE.', 
-    imageUrl: '/south.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 08:30 PM' }], 
+    imageUrl: '/brihadisvara.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 08:30 PM' }], 
     guidelines: ['Leave shoes outside.'], facilities: ['Parking'], location: { type: 'Point', coordinates: [79.1318, 10.7828] } 
   },
   { 
     name: 'Ramappa Temple', state: 'Telangana', city: 'Palampet', deity: 'Lord Shiva', 
     category: 'South Indian Temples, Top 100 Famous Temples', 
     history: 'UNESCO site famous for lightweight floating bricks.', 
-    imageUrl: '/south.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 06:00 PM' }], 
+    imageUrl: '/ramappa.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 06:00 PM' }], 
     guidelines: ['Hire local guide.'], facilities: ['Restrooms'], location: { type: 'Point', coordinates: [79.9405, 18.2592] } 
   },
   { 
     name: 'Shore Temple', state: 'Tamil Nadu', city: 'Mahabalipuram', deity: 'Lord Shiva & Vishnu', 
     category: 'Famous Coastal Temples, South Indian Temples, Top 100 Famous Temples', 
     history: '8th-century UNESCO site overlooking Bay of Bengal.', 
-    imageUrl: '/coastal.jpg', timings: [{ event: 'Visiting Hours', time: '06:00 AM - 06:00 PM' }], 
+    imageUrl: '/shore.jpg', timings: [{ event: 'Visiting Hours', time: '06:00 AM - 06:00 PM' }], 
     guidelines: ['Photography allowed.'], facilities: ['Guides'], location: { type: 'Point', coordinates: [80.1997, 12.6166] } 
   },
   { 
     name: 'Lingaraj Temple', state: 'Odisha', city: 'Bhubaneswar', deity: 'Lord Shiva', 
     category: 'East Indian Temples, Top 100 Famous Temples', 
     history: '11th-century masterpiece of Kalinga architecture.', 
-    imageUrl: '/east.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 09:00 PM' }], 
+    imageUrl: '/lingaraj.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 09:00 PM' }], 
     guidelines: ['Non-Hindus restricted.'], facilities: ['Shoe Stand'], location: { type: 'Point', coordinates: [85.8339, 20.2381] } 
   },
   { 
     name: 'Hoyleeswara Temple (Halebidu)', state: 'Karnataka', city: 'Halebidu', deity: 'Lord Shiva', 
     category: 'South Indian Temples, Top 100 Famous Temples', 
     history: '12th-century Hoysala temple complex renowned for soapstone relief carvings.', 
-    imageUrl: '/south.jpg', timings: [{ event: 'Visiting Hours', time: '06:30 AM - 09:00 PM' }], 
+    imageUrl: '/hoyleeswara.jpg', timings: [{ event: 'Visiting Hours', time: '06:30 AM - 09:00 PM' }], 
     guidelines: ['Hire guide for detailed carvings.'], facilities: ['Parking', 'Gardens'], location: { type: 'Point', coordinates: [75.9939, 13.2132] } 
   },
   { 
     name: 'Chennakeshava Temple (Belur)', state: 'Karnataka', city: 'Belur', deity: 'Lord Vishnu', 
     category: 'South Indian Temples, Top 100 Famous Temples', 
     history: 'Magnificent Hoysala architecture commissioned by King Vishnuvardhana.', 
-    imageUrl: '/south.jpg', timings: [{ event: 'Darshan', time: '07:30 AM - 08:00 PM' }], 
+    imageUrl: '/chennakeshava.jpg', timings: [{ event: 'Darshan', time: '07:30 AM - 08:00 PM' }], 
     guidelines: ['Remove shoes at entrance.'], facilities: ['Information Desk'], location: { type: 'Point', coordinates: [75.8601, 13.1623] } 
   },
   { 
     name: 'Sabarimala Temple', state: 'Kerala', city: 'Pathanamthitta', deity: 'Lord Ayyappa', 
     category: 'South Indian Temples, Top 100 Famous Temples', 
     history: 'Pilgrimage destination in Periyar Tiger Reserve famous for Makara Jyothi.', 
-    imageUrl: '/south.jpg', timings: [{ event: 'Darshan', time: 'Seasonal (Nov-Jan)' }], 
+    imageUrl: '/sabarimala.jpg', timings: [{ event: 'Darshan', time: 'Seasonal (Nov-Jan)' }], 
     guidelines: ['Traditional 41-day vratham.'], facilities: ['Medical Camps'], location: { type: 'Point', coordinates: [77.1084, 9.4376] } 
   },
   { 
     name: 'Murudeshwar Temple', state: 'Karnataka', city: 'Murudeshwar', deity: 'Lord Shiva', 
     category: 'Famous Coastal Temples, South Indian Temples, Top 100 Famous Temples', 
     history: 'Home to world’s 2nd tallest Shiva statue on Arabian Sea coast.', 
-    imageUrl: '/coastal.jpg', timings: [{ event: 'Darshan', time: '03:00 AM - 08:00 PM' }], 
+    imageUrl: '/murudeshwar.jpg', timings: [{ event: 'Darshan', time: '03:00 AM - 08:00 PM' }], 
     guidelines: ['Raja gopura lift available.'], facilities: ['Lift', 'Parking'], location: { type: 'Point', coordinates: [74.4849, 14.0940] } 
   },
   { 
     name: 'Tiruchendur Murugan Temple', state: 'Tamil Nadu', city: 'Tiruchendur', deity: 'Lord Murugan', 
     category: 'Famous Coastal Temples, South Indian Temples, Top 100 Famous Temples', 
     history: 'One of six abodes of Murugan located directly on Bay of Bengal shoreline.', 
-    imageUrl: '/coastal.jpg', timings: [{ event: 'Darshan', time: '05:00 AM - 09:00 PM' }], 
+    imageUrl: '/tiruchendur.jpg', timings: [{ event: 'Darshan', time: '05:00 AM - 09:00 PM' }], 
     guidelines: ['Sea bath taken before darshan.'], facilities: ['Cloak Room'], location: { type: 'Point', coordinates: [78.1289, 8.4962] } 
   },
   { 
     name: 'Siddhivinayak Temple', state: 'Maharashtra', city: 'Mumbai', deity: 'Lord Ganesha', 
     category: 'West Indian Temples, Top 100 Famous Temples', 
     history: 'Famous Ganesha shrine in Dadar, Mumbai.', 
-    imageUrl: '/west.jpg', timings: [{ event: 'Darshan', time: '05:30 AM - 09:50 PM' }], 
+    imageUrl: '/siddhivinayak.jpg', timings: [{ event: 'Darshan', time: '05:30 AM - 09:50 PM' }], 
     guidelines: ['Crowded on Tuesdays.'], facilities: ['VIP Darshan'], location: { type: 'Point', coordinates: [19.0169, 72.8281] } 
   },
   { 
     name: 'Shirdi Sai Baba Temple', state: 'Maharashtra', city: 'Shirdi', deity: 'Sai Baba', 
     category: 'West Indian Temples, Top 100 Famous Temples', 
     history: 'Renowned shrine housing the Samadhi of Shri Sai Baba.', 
-    imageUrl: '/west.jpg', timings: [{ event: 'Darshan', time: '04:00 AM - 10:30 PM' }], 
+    imageUrl: '/shirdi.jpg', timings: [{ event: 'Darshan', time: '04:00 AM - 10:30 PM' }], 
     guidelines: ['Online Aarti booking recommended.'], facilities: ['Prasadalaya'], location: { type: 'Point', coordinates: [19.7668, 74.4746] } 
   },
   { 
     name: 'Brahma Temple', state: 'Rajasthan', city: 'Pushkar', deity: 'Lord Brahma', 
     category: 'West Indian Temples, Top 100 Famous Temples', 
     history: 'Rare active temple dedicated to creator Lord Brahma near Pushkar Lake.', 
-    imageUrl: '/west.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 08:00 PM' }], 
+    imageUrl: '/brahma.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 08:00 PM' }], 
     guidelines: ['Pushkar lake dip recommended.'], facilities: ['Lockers'], location: { type: 'Point', coordinates: [26.4886, 74.5513] } 
   },
   { 
     name: 'Dakshineswar Kali Temple', state: 'West Bengal', city: 'Kolkata', deity: 'Goddess Bhavatarini', 
     category: 'East Indian Temples, Shakti Temples, Top 100 Famous Temples', 
     history: 'Historic temple on Hooghly river associated with Ramakrishna Paramahamsa.', 
-    imageUrl: '/east.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 08:30 PM' }], 
+    imageUrl: '/dakshineswar.jpg', timings: [{ event: 'Darshan', time: '06:00 AM - 08:30 PM' }], 
     guidelines: ['Expect heavy rush on Amavasya.'], facilities: ['Ghats', 'Bookstalls'], location: { type: 'Point', coordinates: [88.3576, 22.6548] } 
   }
 ];

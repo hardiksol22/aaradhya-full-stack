@@ -3,157 +3,158 @@ import React, { useState } from 'react';
 export default function AartiView() {
   // --- 🌟 1. MAIN DEITIES CATEGORIES 🌟 ---
   const mainCategories = [
-    { id: "Shiva", name: "Lord Shiva", imageUrl: "/shiva.jpg" },
     { id: "Vishnu", name: "Lord Vishnu", imageUrl: "/vishnu.jpg" },
+    { id: "Shiva", name: "Lord Shiva", imageUrl: "/shiva.jpg" },
     { id: "Devi", name: "Goddess Devi", imageUrl: "/durga.jpg" },
     { id: "Ganesha", name: "Lord Ganesha", imageUrl: "/ganesha.jpg" },
+    { id: "Kartikeya", name: "Lord Kartikeya", imageUrl: "/kartikeya.jpg" },
     { id: "Hanuman", name: "Lord Hanuman", imageUrl: "/hanuman.jpg" },
-    { id: "Krishna", name: "Lord Krishna", imageUrl: "/krishna.jpg" },
-    { id: "Rama", name: "Lord Rama", imageUrl: "/rama.jpg" },
+    { id: "Surya", name: "Lord Surya", imageUrl: "/surya.jpg" },
     { id: "Lakshmi", name: "Goddess Lakshmi", imageUrl: "/lakshmi.jpg" },
     { id: "Saraswati", name: "Goddess Saraswati", imageUrl: "/saraswati.jpg" },
-    { id: "Surya", name: "Lord Surya", imageUrl: "/surya.jpg" },
-    { id: "Kartikeya", name: "Lord Kartikeya", imageUrl: "/kartikeya.jpg" },
     { id: "Brahma", name: "Lord Brahma", imageUrl: "/brahma.jpg" },
+    { id: "Rama", name: "Lord Rama", imageUrl: "/rama.jpg" },
+    { id: "Krishna", name: "Lord Krishna", imageUrl: "/krishna.jpg" },
     { id: "Narasimha", name: "Lord Narasimha", imageUrl: "/narasimha.jpg" },
-    { id: "Venkateswara", name: "Venkateswara", imageUrl: "/venkateswara.jpg" },
+    { id: "Venkateswara", name: "Lord Venkateswara", imageUrl: "/venkateswara.jpg" },
     { id: "Jagannatha", name: "Lord Jagannatha", imageUrl: "/jagannath.jpg" }
   ];
 
-  // --- 🌌 2. AVATARS COLLECTION MAP 🌌 ---
+  // --- 🌌 2. COMPLETE 80+ AVATARS COLLECTION MAP WITH VIDEOS 🌌 ---
   const avatarCollections = {
     "Vishnu": [
-      { name: "Lord Vishnu", mantra: "Om Namo Narayanaya", description: "Preserver of the universe.", bgGradient: "from-yellow-900 via-amber-900 to-black", imageUrl: "/vishnu.jpg" },
-      { name: "Matsya Avatar", mantra: "Om Matsyaya Namah", description: "The Fish avatar.", bgGradient: "from-cyan-900 via-blue-950 to-black", imageUrl: "/matsya.jpg" },
-      { name: "Kurma Avatar", mantra: "Om Kurmaya Namah", description: "The Tortoise avatar.", bgGradient: "from-teal-900 via-green-950 to-black", imageUrl: "/kurma.jpg" },
-      { name: "Varaha Avatar", mantra: "Om Varahaya Namah", description: "The Boar avatar.", bgGradient: "from-stone-800 via-amber-950 to-black", imageUrl: "/varaha.jpg" },
-      { name: "Narasimha", mantra: "Om Ugram Veeram Mahavishnum", description: "The Half-Man Half-Lion avatar.", bgGradient: "from-red-900 via-orange-950 to-black", imageUrl: "/narasimha.jpg" },
-      { name: "Vamana Avatar", mantra: "Om Vamanaya Namah", description: "The Dwarf Brahmin avatar.", bgGradient: "from-yellow-700 via-orange-900 to-black", imageUrl: "/vamana.jpg" },
-      { name: "Parashurama", mantra: "Om Jamadagnyaya Namah", description: "The Warrior Sage avatar.", bgGradient: "from-red-800 via-stone-900 to-black", imageUrl: "/parashurama.jpg" },
-      { name: "Lord Rama", mantra: "Om Shri Ramaya Namah", description: "The Maryada Purushottama.", bgGradient: "from-blue-800 via-indigo-950 to-black", imageUrl: "/rama.jpg" },
-      { name: "Lord Krishna", mantra: "Om Namo Bhagavate Vasudevaya", description: "The Supreme Lord of compassion.", bgGradient: "from-indigo-900 via-purple-950 to-black", imageUrl: "/krishna.jpg" },
-      { name: "Buddha Avatar", mantra: "Om Buddhaya Namah", description: "The Enlightened One.", bgGradient: "from-amber-700 via-yellow-900 to-black", imageUrl: "/buddha.jpg" },
-      { name: "Balarama", mantra: "Om Balaramaya Namah", description: "Elder brother of Lord Krishna.", bgGradient: "from-blue-900 via-indigo-950 to-black", imageUrl: "/balarama.jpg" },
-      { name: "Kalki Avatar", mantra: "Om Kalkine Namah", description: "The future warrior avatar.", bgGradient: "from-gray-800 via-slate-900 to-black", imageUrl: "/kalki.jpg" }
+      { name: "Lord Vishnu", mantra: "Om Namo Narayanaya", description: "Preserver of the universe and cosmic order.", bgGradient: "from-yellow-900 via-amber-900 to-black", imageUrl: "/vishnu.jpg", videoUrl: "/lord-vishnu.mp4" },
+      { name: "Matsya Avatar", mantra: "Om Matsyaya Namah", description: "The Fish avatar who rescued scriptures.", bgGradient: "from-cyan-900 via-blue-950 to-black", imageUrl: "/matsya.jpg", videoUrl: "/matsya.mp4" },
+      { name: "Kurma Avatar", mantra: "Om Kurmaya Namah", description: "The Tortoise avatar who supported Mount Mandara.", bgGradient: "from-teal-900 via-green-950 to-black", imageUrl: "/kurma.jpg", videoUrl: "/kurma.mp4" },
+      { name: "Varaha Avatar", mantra: "Om Varahaya Namah", description: "The Boar avatar who rescued the Earth.", bgGradient: "from-stone-800 via-amber-950 to-black", imageUrl: "/varaha.jpg", videoUrl: "/varaha.mp4" },
+      { name: "Narasimha", mantra: "Om Ugram Veeram Mahavishnum", description: "The fierce Half-Man Half-Lion avatar.", bgGradient: "from-red-900 via-orange-950 to-black", imageUrl: "/narasimha.jpg", videoUrl: "/narasimha.mp4" },
+      { name: "Vamana Avatar", mantra: "Om Vamanaya Namah", description: "The Dwarf Brahmin avatar who restored cosmic balance.", bgGradient: "from-yellow-700 via-orange-900 to-black", imageUrl: "/vamana.jpg", videoUrl: "/vamana.mp4" },
+      { name: "Parashurama", mantra: "Om Jamadagnyaya Namah", description: "The Warrior Sage avatar.", bgGradient: "from-red-800 via-stone-900 to-black", imageUrl: "/parashurama.jpg", videoUrl: "/parashurama.mp4" },
+      { name: "Lord Rama", mantra: "Om Shri Ramaya Namah", description: "The Maryada Purushottama.", bgGradient: "from-blue-800 via-indigo-950 to-black", imageUrl: "/rama.jpg", videoUrl: "/rama.mp4" },
+      { name: "Lord Krishna", mantra: "Om Namo Bhagavate Vasudevaya", description: "The Supreme Lord of compassion.", bgGradient: "from-indigo-900 via-purple-950 to-black", imageUrl: "/krishna.jpg", videoUrl: "/krishna.mp4" },
+      { name: "Buddha Avatar", mantra: "Om Buddhaya Namah", description: "The Enlightened One.", bgGradient: "from-amber-700 via-yellow-900 to-black", imageUrl: "/buddha.jpg", videoUrl: "/buddha.mp4" },
+      { name: "Balarama", mantra: "Om Balaramaya Namah", description: "Elder brother of Lord Krishna.", bgGradient: "from-blue-900 via-indigo-950 to-black", imageUrl: "/balarama.jpg", videoUrl: "/balarama.mp4" },
+      { name: "Kalki Avatar", mantra: "Om Kalkine Namah", description: "The future warrior avatar.", bgGradient: "from-gray-800 via-slate-900 to-black", imageUrl: "/kalki.jpg", videoUrl: "/kalki.mp4" }
     ],
     "Shiva": [
       { name: "Lord Shiva", mantra: "Om Namah Shivaya", description: "Cosmic destroyer and transformer.", bgGradient: "from-blue-900 via-gray-900 to-black", imageUrl: "/shiva.jpg", videoUrl: "/lord_shiva.mp4" },
-      { name: "Mahakala", mantra: "Om Hroum Joom Sah", description: "Destroyer of time and death.", bgGradient: "from-black via-zinc-900 to-black", imageUrl: "/mahakala.jpg" },
-      { name: "Nataraja", mantra: "Om Nateshwaraya Namah", description: "The cosmic dancer.", bgGradient: "from-orange-900 via-red-950 to-black", imageUrl: "/nataraja.jpg" },
-      { name: "Ardhanarishvara", mantra: "Om Namah Shivaya", description: "Androgynous form of Shiva & Parvati.", bgGradient: "from-purple-900 via-pink-950 to-black", imageUrl: "/ardhanarishvara.jpg" },
-      { name: "Bhairava", mantra: "Om Batuk Bhairavaya Namaha", description: "Fierce manifestation of Shiva.", bgGradient: "from-red-950 via-black to-black", imageUrl: "/bhairava.jpg" },
-      { name: "Dakshinamurti", mantra: "Om Dakshinamurtaye Namaha", description: "Shiva as the ultimate guru.", bgGradient: "from-amber-900 via-yellow-950 to-black", imageUrl: "/dakshinamurti.jpg" },
-      { name: "Sharabha", mantra: "Om Sharabhaya Namah", description: "Fierce form to tame Narasimha.", bgGradient: "from-zinc-800 via-black to-black", imageUrl: "/sharabha.jpg" },
-      { name: "Veerabhadra", mantra: "Om Veerabhadraya Namah", description: "Fierce warrior form of Shiva.", bgGradient: "from-red-900 via-orange-950 to-black", imageUrl: "/veerabhadra.jpg" },
-      { name: "Harihara", mantra: "Om Hariharaya Namah", description: "Combined deity form of Vishnu and Shiva.", bgGradient: "from-blue-900 via-purple-950 to-black", imageUrl: "/harihara.jpg" }
+      { name: "Mahakala", mantra: "Om Hroum Joom Sah", description: "Destroyer of time and death.", bgGradient: "from-black via-zinc-900 to-black", imageUrl: "/mahakala.jpg", videoUrl: "/mahakala.mp4" },
+      { name: "Nataraja", mantra: "Om Nateshwaraya Namah", description: "The cosmic dancer.", bgGradient: "from-orange-900 via-red-950 to-black", imageUrl: "/nataraja.jpg", videoUrl: "/nataraja.mp4" },
+      { name: "Ardhanarishvara", mantra: "Om Namah Shivaya", description: "Androgynous form of Shiva & Parvati.", bgGradient: "from-purple-900 via-pink-950 to-black", imageUrl: "/ardhanarishvara.jpg", videoUrl: "/ardhanarishvara.mp4" },
+      { name: "Bhairava", mantra: "Om Batuk Bhairavaya Namaha", description: "Fierce manifestation of Shiva.", bgGradient: "from-red-950 via-black to-black", imageUrl: "/bhairava.jpg", videoUrl: "/bhairava.mp4" },
+      { name: "Dakshinamurti", mantra: "Om Dakshinamurtaye Namaha", description: "Shiva as the ultimate guru.", bgGradient: "from-amber-900 via-yellow-950 to-black", imageUrl: "/dakshinamurti.jpg", videoUrl: "/dakshinamurti.mp4" },
+      { name: "Sharabha", mantra: "Om Sharabhaya Namah", description: "Fierce form to tame Narasimha.", bgGradient: "from-zinc-800 via-black to-black", imageUrl: "/sharabha.jpg", videoUrl: "/sharabha.mp4" },
+      { name: "Lord Hanuman", mantra: "Om Ham Hanumate Namaha", description: "The 11th Rudra avatar of Shiva.", bgGradient: "from-orange-900 via-red-950 to-black", imageUrl: "/hanuman.jpg", videoUrl: "/hanuman.mp4" },
+      { name: "Veerabhadra", mantra: "Om Veerabhadraya Namah", description: "Fierce warrior form of Shiva.", bgGradient: "from-red-900 via-orange-950 to-black", imageUrl: "/veerabhadra.jpg", videoUrl: "/veerabhadra.mp4" },
+      { name: "Harihara", mantra: "Om Hariharaya Namah", description: "Combined deity form of Vishnu and Shiva.", bgGradient: "from-blue-900 via-purple-950 to-black", imageUrl: "/harihara.jpg", videoUrl: "/harihara.mp4" }
     ],
     "Devi": [
-      { name: "Goddess Durga", mantra: "Om Dum Durgayei Namaha", description: "Divine mother representing power.", bgGradient: "from-red-900 via-amber-950 to-black", imageUrl: "/durga.jpg" },
-      { name: "Goddess Kali", mantra: "Om Krim Kalikayai Namah", description: "Destroyer of ego and time.", bgGradient: "from-black via-zinc-900 to-red-950", imageUrl: "/kali.jpg" },
-      { name: "Goddess Parvati", mantra: "Om Parvatyai Namaha", description: "Gentle and nurturing Goddess.", bgGradient: "from-pink-800 via-purple-900 to-black", imageUrl: "/parvati.jpg" },
-      { name: "Goddess Sati", mantra: "Om Satiyai Namaha", description: "The first consort of Lord Shiva.", bgGradient: "from-red-800 via-rose-950 to-black", imageUrl: "/sati.jpg" },
-      { name: "Goddess Gauri", mantra: "Om Mahagauriyai Namaha", description: "The radiant goddess of purity.", bgGradient: "from-rose-800 via-pink-900 to-black", imageUrl: "/gauri.jpg" },
-      { name: "Goddess Annapurna", mantra: "Om Annapurnayai Namaha", description: "Goddess of nourishment.", bgGradient: "from-amber-700 via-orange-900 to-black", imageUrl: "/annapurna.jpg" },
-      { name: "Tripura Sundari", mantra: "Om Shrim Hrim Klim", description: "Most beautiful goddess.", bgGradient: "from-red-800 via-pink-950 to-black", imageUrl: "/tripurasundari.jpg" },
-      { name: "Goddess Bhuvaneshwari", mantra: "Om Hrim Bhuvaneshwaryai Namah", description: "The creator of the universe.", bgGradient: "from-rose-700 via-red-900 to-black", imageUrl: "/bhuvaneshwari.jpg" },
-      { name: "Goddess Chandi", mantra: "Om Chandikayai Namaha", description: "Terrifying form of Durga.", bgGradient: "from-red-950 via-black to-black", imageUrl: "/chandi.jpg" }
+      { name: "Goddess Durga", mantra: "Om Dum Durgayei Namaha", description: "Divine mother representing power.", bgGradient: "from-red-900 via-amber-950 to-black", imageUrl: "/durga.jpg", videoUrl: "/durga.mp4" },
+      { name: "Goddess Kali", mantra: "Om Krim Kalikayai Namah", description: "Destroyer of ego and time.", bgGradient: "from-black via-zinc-900 to-red-950", imageUrl: "/kali.jpg", videoUrl: "/kali.mp4" },
+      { name: "Goddess Parvati", mantra: "Om Parvatyai Namaha", description: "Gentle and nurturing Goddess.", bgGradient: "from-pink-800 via-purple-900 to-black", imageUrl: "/parvati.jpg", videoUrl: "/parvati.mp4" },
+      { name: "Goddess Sati", mantra: "Om Satiyai Namaha", description: "The first consort of Lord Shiva.", bgGradient: "from-red-800 via-rose-950 to-black", imageUrl: "/sati.jpg", videoUrl: "/sati.mp4" },
+      { name: "Goddess Gauri", mantra: "Om Mahagauriyai Namaha", description: "The radiant goddess of purity.", bgGradient: "from-rose-800 via-pink-900 to-black", imageUrl: "/gauri.jpg", videoUrl: "/gauri.mp4" },
+      { name: "Goddess Annapurna", mantra: "Om Annapurnayai Namaha", description: "Goddess of nourishment.", bgGradient: "from-amber-700 via-orange-900 to-black", imageUrl: "/annapurna.jpg", videoUrl: "/annapurna.mp4" },
+      { name: "Lalita Tripurasundari", mantra: "Om Shrim Hrim Klim", description: "Most beautiful goddess.", bgGradient: "from-red-800 via-pink-950 to-black", imageUrl: "/tripurasundari.jpg", videoUrl: "/tripurasundari.mp4" },
+      { name: "Goddess Bhuvaneshwari", mantra: "Om Hrim Bhuvaneshwaryai Namah", description: "The creator of the universe.", bgGradient: "from-rose-700 via-red-900 to-black", imageUrl: "/bhuvaneshwari.jpg", videoUrl: "/bhuvaneshwari.mp4" },
+      { name: "Goddess Chandi", mantra: "Om Chandikayai Namaha", description: "Terrifying form of Durga.", bgGradient: "from-red-950 via-black to-black", imageUrl: "/chandi.jpg", videoUrl: "/chandi.mp4" }
     ],
     "Ganesha": [
-      { name: "Lord Ganesha", mantra: "Om Gan Ganapataye Namaha", description: "Remover of obstacles.", bgGradient: "from-amber-800 via-red-950 to-black", imageUrl: "/ganesha.jpg" },
-      { name: "Vakratunda", mantra: "Om Vakratundaya Namaha", description: "The curved trunk lord.", bgGradient: "from-orange-800 via-amber-950 to-black", imageUrl: "/vakratunda.jpg" },
-      { name: "Ekadanta", mantra: "Om Ekadantaya Namaha", description: "The single-tusked god.", bgGradient: "from-red-800 via-orange-900 to-black", imageUrl: "/ekadanta.jpg" },
-      { name: "Mahodara", mantra: "Om Mahodaraya Namaha", description: "The one with a large belly.", bgGradient: "from-amber-700 via-orange-900 to-black", imageUrl: "/mahodara.jpg" },
-      { name: "Gajanana", mantra: "Om Gajananaya Namaha", description: "The elephant-faced lord.", bgGradient: "from-amber-900 via-yellow-950 to-black", imageUrl: "/gajanana.jpg" },
-      { name: "Lambodara", mantra: "Om Lambodaraya Namaha", description: "Lord with universal belly.", bgGradient: "from-yellow-700 via-orange-800 to-black", imageUrl: "/lambodara.jpg" },
-      { name: "Vikata", mantra: "Om Vikataya Namaha", description: "Ferocious form of Ganesha.", bgGradient: "from-orange-700 via-red-900 to-black", imageUrl: "/vikata.jpg" },
-      { name: "Vighnaraja", mantra: "Om Vighnarajaya Namaha", description: "Supreme king of obstacles.", bgGradient: "from-red-700 via-amber-900 to-black", imageUrl: "/vighnaraja.jpg" },
-      { name: "Dhumravarna", mantra: "Om Dhumravarnaya Namaha", description: "Smoke-colored form of Ganesha.", bgGradient: "from-zinc-700 via-gray-900 to-black", imageUrl: "/dhumravarna.jpg" }
+      { name: "Lord Ganesha", mantra: "Om Gan Ganapataye Namaha", description: "Remover of obstacles.", bgGradient: "from-amber-800 via-red-950 to-black", imageUrl: "/ganesha.jpg", videoUrl: "/ganesha.mp4" },
+      { name: "Vakratunda", mantra: "Om Vakratundaya Namaha", description: "The curved trunk lord.", bgGradient: "from-orange-800 via-amber-950 to-black", imageUrl: "/vakratunda.jpg", videoUrl: "/vakratunda.mp4" },
+      { name: "Ekadanta", mantra: "Om Ekadantaya Namaha", description: "The single-tusked god.", bgGradient: "from-red-800 via-orange-900 to-black", imageUrl: "/ekadanta.jpg", videoUrl: "/ekadanta.mp4" },
+      { name: "Mahodara", mantra: "Om Mahodaraya Namaha", description: "The one with a large belly.", bgGradient: "from-amber-700 via-orange-900 to-black", imageUrl: "/mahodara.jpg", videoUrl: "/mahodara.mp4" },
+      { name: "Gajanana", mantra: "Om Gajananaya Namaha", description: "The elephant-faced lord.", bgGradient: "from-amber-900 via-yellow-950 to-black", imageUrl: "/gajanana.jpg", videoUrl: "/gajanana.mp4" },
+      { name: "Lambodara", mantra: "Om Lambodaraya Namaha", description: "Lord with universal belly.", bgGradient: "from-yellow-700 via-orange-800 to-black", imageUrl: "/lambodara.jpg", videoUrl: "/lambodara.mp4" },
+      { name: "Vikata", mantra: "Om Vikataya Namaha", description: "Ferocious form of Ganesha.", bgGradient: "from-orange-700 via-red-900 to-black", imageUrl: "/vikata.jpg", videoUrl: "/vikata.mp4" },
+      { name: "Vighnaraja", mantra: "Om Vighnarajaya Namaha", description: "Supreme king of obstacles.", bgGradient: "from-red-700 via-amber-900 to-black", imageUrl: "/vighnaraja.jpg", videoUrl: "/vighnaraja.mp4" },
+      { name: "Dhumravarna", mantra: "Om Dhumravarnaya Namaha", description: "Smoke-colored form of Ganesha.", bgGradient: "from-zinc-700 via-gray-900 to-black", imageUrl: "/dhumravarna.jpg", videoUrl: "/dhumravarna.mp4" }
     ],
     "Kartikeya": [
-      { name: "Lord Kartikeya", mantra: "Om Saravanabhavaya Namah", description: "God of war and wisdom.", bgGradient: "from-red-800 via-orange-900 to-black", imageUrl: "/kartikeya.jpg" },
-      { name: "Skanda", mantra: "Om Skandaya Namaha", description: "Commander of gods.", bgGradient: "from-red-800 via-orange-900 to-black", imageUrl: "/skanda.jpg" },
-      { name: "Subrahmanya", mantra: "Om Subrahmanyaya Namaha", description: "Supreme cosmic being.", bgGradient: "from-orange-700 via-red-900 to-black", imageUrl: "/subrahmanya.jpg" },
-      { name: "Shanmukha", mantra: "Om Shanmukhaya Namaha", description: "The six-faced deity.", bgGradient: "from-red-900 via-orange-950 to-black", imageUrl: "/shanmukha.jpg" },
-      { name: "Saravanabhava", mantra: "Om Saravanabhavaya Namah", description: "Born in the reed forest.", bgGradient: "from-yellow-800 via-amber-900 to-black", imageUrl: "/saravanabhava.jpg" },
-      { name: "Devasenapati", mantra: "Om Devasenapataye Namaha", description: "Commander of celestial armies.", bgGradient: "from-red-700 via-rose-900 to-black", imageUrl: "/devasenapati.jpg" }
+      { name: "Lord Kartikeya", mantra: "Om Saravanabhavaya Namah", description: "God of war and wisdom.", bgGradient: "from-red-800 via-orange-900 to-black", imageUrl: "/kartikeya.jpg", videoUrl: "/kartikeya.mp4" },
+      { name: "Skanda", mantra: "Om Skandaya Namaha", description: "Commander of gods.", bgGradient: "from-red-800 via-orange-900 to-black", imageUrl: "/skanda.jpg", videoUrl: "/skanda.mp4" },
+      { name: "Subrahmanya", mantra: "Om Subrahmanyaya Namaha", description: "Supreme cosmic being.", bgGradient: "from-orange-700 via-red-900 to-black", imageUrl: "/subrahmanya.jpg", videoUrl: "/subrahmanya.mp4" },
+      { name: "Shanmukha", mantra: "Om Shanmukhaya Namaha", description: "The six-faced deity.", bgGradient: "from-red-900 via-orange-950 to-black", imageUrl: "/shanmukha.jpg", videoUrl: "/shanmukha.mp4" },
+      { name: "Saravanabhava", mantra: "Om Saravanabhavaya Namah", description: "Born in the reed forest.", bgGradient: "from-yellow-800 via-amber-900 to-black", imageUrl: "/saravanabhava.jpg", videoUrl: "/saravanabhava.mp4" },
+      { name: "Devasenapati", mantra: "Om Devasenapataye Namaha", description: "Commander of celestial armies.", bgGradient: "from-red-700 via-rose-900 to-black", imageUrl: "/devasenapati.jpg", videoUrl: "/devasenapati.mp4" }
     ],
     "Hanuman": [
-      { name: "Lord Hanuman", mantra: "Om Ham Hanumate Namaha", description: "Symbol of devotion.", bgGradient: "from-orange-900 via-red-950 to-black", imageUrl: "/hanuman.jpg" },
-      { name: "Anjaneya", mantra: "Om Anjaneyaya Namaha", description: "Son of Anjana.", bgGradient: "from-amber-800 via-orange-900 to-black", imageUrl: "/anjaneya.jpg" },
-      { name: "Bajrangbali", mantra: "Om Bajrangbalaye Namaha", description: "The strong-bodied lord.", bgGradient: "from-red-800 via-orange-950 to-black", imageUrl: "/bajrangbali.jpg" },
-      { name: "Maruti", mantra: "Om Marutaye Namaha", description: "Son of the Wind God.", bgGradient: "from-yellow-700 via-orange-800 to-black", imageUrl: "/maruti.jpg" },
-      { name: "Kesari Nandan", mantra: "Om Kesari Nandanaya Namaha", description: "Son of Kesari.", bgGradient: "from-orange-700 via-amber-900 to-black", imageUrl: "/kesarinandan.jpg" },
-      { name: "Pavanputra", mantra: "Om Pavanputraya Namaha", description: "Son of the Wind.", bgGradient: "from-amber-600 via-yellow-800 to-black", imageUrl: "/pavanputra.jpg" },
-      { name: "Sankat Mochan", mantra: "Om Sankat Mochanaya Namaha", description: "Dispeller of sorrows.", bgGradient: "from-orange-800 via-red-900 to-black", imageUrl: "/sankatmochan.jpg" }
+      { name: "Lord Hanuman", mantra: "Om Ham Hanumate Namaha", description: "Symbol of devotion.", bgGradient: "from-orange-900 via-red-950 to-black", imageUrl: "/hanuman.jpg", videoUrl: "/hanuman.mp4" },
+      { name: "Anjaneya", mantra: "Om Anjaneyaya Namaha", description: "Son of Anjana.", bgGradient: "from-amber-800 via-orange-900 to-black", imageUrl: "/anjaneya.jpg", videoUrl: "/anjaneya.mp4" },
+      { name: "Bajrangbali", mantra: "Om Bajrangbalaye Namaha", description: "The strong-bodied lord.", bgGradient: "from-red-800 via-orange-950 to-black", imageUrl: "/bajrangbali.jpg", videoUrl: "/bajrangbali.mp4" },
+      { name: "Maruti", mantra: "Om Marutaye Namaha", description: "Son of the Wind God.", bgGradient: "from-yellow-700 via-orange-800 to-black", imageUrl: "/maruti.jpg", videoUrl: "/maruti.mp4" },
+      { name: "Kesari Nandan", mantra: "Om Kesari Nandanaya Namaha", description: "Son of Kesari.", bgGradient: "from-orange-700 via-amber-900 to-black", imageUrl: "/kesarinandan.jpg", videoUrl: "/kesarinandan.mp4" },
+      { name: "Pavanputra", mantra: "Om Pavanputraya Namaha", description: "Son of the Wind.", bgGradient: "from-amber-600 via-yellow-800 to-black", imageUrl: "/pavanputra.jpg", videoUrl: "/pavanputra.mp4" },
+      { name: "Sankat Mochan", mantra: "Om Sankat Mochanaya Namaha", description: "Dispeller of sorrows.", bgGradient: "from-orange-800 via-red-900 to-black", imageUrl: "/sankatmochan.jpg", videoUrl: "/sankatmochan.mp4" }
     ],
     "Surya": [
-      { name: "Lord Surya", mantra: "Om Suryaya Namaha", description: "The Sun God.", bgGradient: "from-yellow-700 via-orange-800 to-black", imageUrl: "/surya.jpg" },
-      { name: "Aditya", mantra: "Om Adityaya Namaha", description: "The son of Aditi.", bgGradient: "from-yellow-700 via-orange-800 to-black", imageUrl: "/aditya.jpg" },
-      { name: "Bhaskara", mantra: "Om Bhaskaraya Namaha", description: "The creator of light.", bgGradient: "from-orange-600 via-amber-800 to-black", imageUrl: "/bhaskara.jpg" },
-      { name: "Savitr", mantra: "Om Savitre Namaha", description: "The sun before sunrise.", bgGradient: "from-amber-600 via-yellow-800 to-black", imageUrl: "/savitr.jpg" },
-      { name: "Martanda", mantra: "Om Martandaya Namaha", description: "Cosmic life-giving sun.", bgGradient: "from-red-600 via-orange-900 to-black", imageUrl: "/martanda.jpg" },
-      { name: "Vivasvan", mantra: "Om Vivasvanaya Namaha", description: "The radiant sun.", bgGradient: "from-yellow-800 via-amber-950 to-black", imageUrl: "/vivasvan.jpg" }
+      { name: "Lord Surya", mantra: "Om Suryaya Namaha", description: "The Sun God.", bgGradient: "from-yellow-700 via-orange-800 to-black", imageUrl: "/surya.jpg", videoUrl: "/surya.mp4" },
+      { name: "Aditya", mantra: "Om Adityaya Namaha", description: "The son of Aditi.", bgGradient: "from-yellow-700 via-orange-800 to-black", imageUrl: "/aditya.jpg", videoUrl: "/aditya.mp4" },
+      { name: "Bhaskara", mantra: "Om Bhaskaraya Namaha", description: "The creator of light.", bgGradient: "from-orange-600 via-amber-800 to-black", imageUrl: "/bhaskara.jpg", videoUrl: "/bhaskara.mp4" },
+      { name: "Savitr", mantra: "Om Savitre Namaha", description: "The sun before sunrise.", bgGradient: "from-amber-600 via-yellow-800 to-black", imageUrl: "/savitr.jpg", videoUrl: "/savitr.mp4" },
+      { name: "Martanda", mantra: "Om Martandaya Namaha", description: "Cosmic life-giving sun.", bgGradient: "from-red-600 via-orange-900 to-black", imageUrl: "/martanda.jpg", videoUrl: "/martanda.mp4" },
+      { name: "Vivasvan", mantra: "Om Vivasvanaya Namaha", description: "The radiant sun.", bgGradient: "from-yellow-800 via-amber-950 to-black", imageUrl: "/vivasvan.jpg", videoUrl: "/vivasvan.mp4" }
     ],
     "Lakshmi": [
-      { name: "Goddess Lakshmi", mantra: "Om Shrim Mahalakshmyai Namah", description: "Goddess of wealth.", bgGradient: "from-amber-700 via-yellow-950 to-black", imageUrl: "/lakshmi.jpg" },
-      { name: "Adi Lakshmi", mantra: "Om Adi Lakshmyai Namaha", description: "Primeval Goddess Lakshmi.", bgGradient: "from-pink-700 via-rose-900 to-black", imageUrl: "/adilakshmi.jpg" },
-      { name: "Dhanya Lakshmi", mantra: "Om Dhanya Lakshmyai Namaha", description: "Goddess of agricultural wealth.", bgGradient: "from-green-700 via-emerald-900 to-black", imageUrl: "/dhanyalakshmi.jpg" },
-      { name: "Dhairya Lakshmi", mantra: "Om Dhairya Lakshmyai Namaha", description: "Goddess of courage.", bgGradient: "from-red-700 via-rose-900 to-black", imageUrl: "/dhairyalakshmi.jpg" },
-      { name: "Gaja Lakshmi", mantra: "Om Gaja Lakshmyai Namaha", description: "Goddess with elephants.", bgGradient: "from-amber-700 via-yellow-900 to-black", imageUrl: "/gajalakshmi.jpg" },
-      { name: "Santana Lakshmi", mantra: "Om Santana Lakshmyai Namaha", description: "Goddess of offspring.", bgGradient: "from-yellow-600 via-amber-800 to-black", imageUrl: "/santanalakshmi.jpg" },
-      { name: "Vijaya Lakshmi", mantra: "Om Vijaya Lakshmyai Namaha", description: "Goddess of victory.", bgGradient: "from-orange-700 via-red-900 to-black", imageUrl: "/vijayalakshmi.jpg" },
-      { name: "Vidya Lakshmi", mantra: "Om Vidya Lakshmyai Namaha", description: "Goddess of knowledge.", bgGradient: "from-blue-700 via-indigo-900 to-black", imageUrl: "/vidyalakshmi.jpg" },
-      { name: "Dhana Lakshmi", mantra: "Om Dhana Lakshmyai Namaha", description: "Goddess of financial wealth.", bgGradient: "from-yellow-700 via-amber-900 to-black", imageUrl: "/dhanalakshmi.jpg" }
+      { name: "Goddess Lakshmi", mantra: "Om Shrim Mahalakshmyai Namah", description: "Goddess of wealth.", bgGradient: "from-amber-700 via-yellow-950 to-black", imageUrl: "/lakshmi.jpg", videoUrl: "/lakshmi.mp4" },
+      { name: "Adi Lakshmi", mantra: "Om Adi Lakshmyai Namaha", description: "Primeval Goddess Lakshmi.", bgGradient: "from-pink-700 via-rose-900 to-black", imageUrl: "/adilakshmi.jpg", videoUrl: "/adilakshmi.mp4" },
+      { name: "Dhanya Lakshmi", mantra: "Om Dhanya Lakshmyai Namaha", description: "Goddess of agricultural wealth.", bgGradient: "from-green-700 via-emerald-900 to-black", imageUrl: "/dhanyalakshmi.jpg", videoUrl: "/dhanyalakshmi.mp4" },
+      { name: "Dhairya Lakshmi", mantra: "Om Dhairya Lakshmyai Namaha", description: "Goddess of courage.", bgGradient: "from-red-700 via-rose-900 to-black", imageUrl: "/dhairyalakshmi.jpg", videoUrl: "/dhairyalakshmi.mp4" },
+      { name: "Gaja Lakshmi", mantra: "Om Gaja Lakshmyai Namaha", description: "Goddess with elephants.", bgGradient: "from-amber-700 via-yellow-900 to-black", imageUrl: "/gajalakshmi.jpg", videoUrl: "/gajalakshmi.mp4" },
+      { name: "Santana Lakshmi", mantra: "Om Santana Lakshmyai Namaha", description: "Goddess of offspring.", bgGradient: "from-yellow-600 via-amber-800 to-black", imageUrl: "/santanalakshmi.jpg", videoUrl: "/santanalakshmi.mp4" },
+      { name: "Vijaya Lakshmi", mantra: "Om Vijaya Lakshmyai Namaha", description: "Goddess of victory.", bgGradient: "from-orange-700 via-red-900 to-black", imageUrl: "/vijayalakshmi.jpg", videoUrl: "/vijayalakshmi.mp4" },
+      { name: "Vidya Lakshmi", mantra: "Om Vidya Lakshmyai Namaha", description: "Goddess of knowledge.", bgGradient: "from-blue-700 via-indigo-900 to-black", imageUrl: "/vidyalakshmi.jpg", videoUrl: "/vidyalakshmi.mp4" },
+      { name: "Dhana Lakshmi", mantra: "Om Dhana Lakshmyai Namaha", description: "Goddess of financial wealth.", bgGradient: "from-yellow-700 via-amber-900 to-black", imageUrl: "/dhanalakshmi.jpg", videoUrl: "/dhanalakshmi.mp4" }
     ],
     "Saraswati": [
-      { name: "Goddess Saraswati", mantra: "Om Aim Saraswatyai Namah", description: "Goddess of knowledge.", bgGradient: "from-teal-900 via-cyan-950 to-black", imageUrl: "/saraswati.jpg" },
-      { name: "Vani", mantra: "Om Vaniyai Namaha", description: "Goddess of speech.", bgGradient: "from-cyan-800 via-blue-900 to-black", imageUrl: "/vani.jpg" },
-      { name: "Bharati", mantra: "Om Bharatiyai Namaha", description: "Goddess of literature.", bgGradient: "from-teal-700 via-cyan-900 to-black", imageUrl: "/bharati.jpg" },
-      { name: "Sharada", mantra: "Om Sharadayai Namaha", description: "Goddess of the autumn season.", bgGradient: "from-blue-700 via-indigo-900 to-black", imageUrl: "/sharada.jpg" },
-      { name: "Veenapani", mantra: "Om Veenapaniyai Namaha", description: "The goddess holding the Veena.", bgGradient: "from-sky-700 via-blue-900 to-black", imageUrl: "/veenapani.jpg" }
+      { name: "Goddess Saraswati", mantra: "Om Aim Saraswatyai Namah", description: "Goddess of knowledge.", bgGradient: "from-teal-900 via-cyan-950 to-black", imageUrl: "/saraswati.jpg", videoUrl: "/saraswati.mp4" },
+      { name: "Vani", mantra: "Om Vaniyai Namaha", description: "Goddess of speech.", bgGradient: "from-cyan-800 via-blue-900 to-black", imageUrl: "/vani.jpg", videoUrl: "/vani.mp4" },
+      { name: "Bharati", mantra: "Om Bharatiyai Namaha", description: "Goddess of literature.", bgGradient: "from-teal-700 via-cyan-900 to-black", imageUrl: "/bharati.jpg", videoUrl: "/bharati.mp4" },
+      { name: "Sharada", mantra: "Om Sharadayai Namaha", description: "Goddess of the autumn season.", bgGradient: "from-blue-700 via-indigo-900 to-black", imageUrl: "/sharada.jpg", videoUrl: "/sharada.mp4" },
+      { name: "Veenapani", mantra: "Om Veenapaniyai Namaha", description: "The goddess holding the Veena.", bgGradient: "from-sky-700 via-blue-900 to-black", imageUrl: "/veenapani.jpg", videoUrl: "/veenapani.mp4" }
     ],
     "Brahma": [
-      { name: "Lord Brahma", mantra: "Om Vedatmane Vidmahe", description: "Creator of the universe.", bgGradient: "from-red-900 via-orange-950 to-black", imageUrl: "/brahma.jpg" },
-      { name: "Prajapati", mantra: "Om Prajapataye Namaha", description: "The lord of creatures.", bgGradient: "from-red-900 via-orange-950 to-black", imageUrl: "/prajapati.jpg" },
-      { name: "Chaturmukha Brahma", mantra: "Om Vedatmane Vidmahe", description: "Four-faced creator.", bgGradient: "from-amber-800 via-orange-900 to-black", imageUrl: "/brahma.jpg" },
-      { name: "Hiranyagarbha", mantra: "Om Hiranyagarbhaya Namaha", description: "The golden womb.", bgGradient: "from-yellow-800 via-amber-950 to-black", imageUrl: "/hiranyagarbha.jpg" }
+      { name: "Lord Brahma", mantra: "Om Vedatmane Vidmahe", description: "Creator of the universe.", bgGradient: "from-red-900 via-orange-950 to-black", imageUrl: "/brahma.jpg", videoUrl: "/brahma.mp4" },
+      { name: "Prajapati", mantra: "Om Prajapataye Namaha", description: "The lord of creatures.", bgGradient: "from-red-900 via-orange-950 to-black", imageUrl: "/prajapati.jpg", videoUrl: "/prajapati.mp4" },
+      { name: "Chaturmukha Brahma", mantra: "Om Vedatmane Vidmahe", description: "Four-faced creator.", bgGradient: "from-amber-800 via-orange-900 to-black", imageUrl: "/brahma.jpg", videoUrl: "/brahma.mp4" },
+      { name: "Hiranyagarbha", mantra: "Om Hiranyagarbhaya Namaha", description: "The golden womb.", bgGradient: "from-yellow-800 via-amber-950 to-black", imageUrl: "/hiranyagarbha.jpg", videoUrl: "/hiranyagarbha.mp4" }
     ],
     "Rama": [
-      { name: "Lord Rama", mantra: "Om Shri Ramaya Namah", description: "Maryada Purushottama.", bgGradient: "from-blue-800 via-indigo-950 to-black", imageUrl: "/rama.jpg" },
-      { name: "Maryada Purushottama", mantra: "Om Shri Ramaya Namah", description: "The perfect man of virtue.", bgGradient: "from-blue-800 via-indigo-950 to-black", imageUrl: "/rama.jpg" }
+      { name: "Lord Rama", mantra: "Om Shri Ramaya Namah", description: "Maryada Purushottama.", bgGradient: "from-blue-800 via-indigo-950 to-black", imageUrl: "/rama.jpg", videoUrl: "/rama.mp4" },
+      { name: "Maryada Purushottama", mantra: "Om Shri Ramaya Namah", description: "The perfect man of virtue.", bgGradient: "from-blue-800 via-indigo-950 to-black", imageUrl: "/rama.jpg", videoUrl: "/rama_maryada.mp4" }
     ],
     "Krishna": [
-      { name: "Lord Krishna", mantra: "Om Namo Bhagavate Vasudevaya", description: "Supreme Lord of compassion.", bgGradient: "from-indigo-900 via-purple-950 to-black", imageUrl: "/krishna.jpg" },
-      { name: "Govinda", mantra: "Om Govindaya Namaha", description: "The finder of cows.", bgGradient: "from-indigo-800 via-purple-900 to-black", imageUrl: "/govinda.jpg" },
-      { name: "Gopala", mantra: "Om Gopalaya Namaha", description: "The protector of cows.", bgGradient: "from-blue-700 via-indigo-900 to-black", imageUrl: "/gopala.jpg" },
-      { name: "Madhava", mantra: "Om Madhavaya Namaha", description: "Husband of Goddess Fortune.", bgGradient: "from-purple-700 via-fuchsia-900 to-black", imageUrl: "/madhava.jpg" },
-      { name: "Damodara", mantra: "Om Damodaraya Namaha", description: "The one tied with a rope.", bgGradient: "from-indigo-900 via-blue-950 to-black", imageUrl: "/damodara.jpg" }
+      { name: "Lord Krishna", mantra: "Om Namo Bhagavate Vasudevaya", description: "Supreme Lord of compassion.", bgGradient: "from-indigo-900 via-purple-950 to-black", imageUrl: "/krishna.jpg", videoUrl: "/krishna.mp4" },
+      { name: "Govinda", mantra: "Om Govindaya Namaha", description: "The finder of cows.", bgGradient: "from-indigo-800 via-purple-900 to-black", imageUrl: "/govinda.jpg", videoUrl: "/govinda.mp4" },
+      { name: "Gopala", mantra: "Om Gopalaya Namaha", description: "The protector of cows.", bgGradient: "from-blue-700 via-indigo-900 to-black", imageUrl: "/gopala.jpg", videoUrl: "/gopala.mp4" },
+      { name: "Madhava", mantra: "Om Madhavaya Namaha", description: "Husband of Goddess Fortune.", bgGradient: "from-purple-700 via-fuchsia-900 to-black", imageUrl: "/madhava.jpg", videoUrl: "/madhava.mp4" },
+      { name: "Damodara", mantra: "Om Damodaraya Namaha", description: "The one tied with a rope.", bgGradient: "from-indigo-900 via-blue-950 to-black", imageUrl: "/damodara.jpg", videoUrl: "/damodara.mp4" }
     ],
     "Narasimha": [
-      { name: "Lord Narasimha", mantra: "Om Ugram Veeram Mahavishnum", description: "The fierce avatar.", bgGradient: "from-red-900 via-black to-black", imageUrl: "/narasimha.jpg" },
-      { name: "Ugra Narasimha", mantra: "Om Ugram Veeram Mahavishnum", description: "Fierce and angry form.", bgGradient: "from-red-900 via-black to-black", imageUrl: "/ugranarasimha.jpg" },
-      { name: "Lakshmi Narasimha", mantra: "Om Lakshmi Narasimhaya Namaha", description: "Calm form with Goddess Lakshmi.", bgGradient: "from-orange-800 via-red-900 to-black", imageUrl: "/lakshminarasimha.jpg" },
-      { name: "Yoga Narasimha", mantra: "Om Yoga Narasimhaya Namaha", description: "Form deep in yogic meditation.", bgGradient: "from-amber-800 via-yellow-900 to-black", imageUrl: "/yoganarasimha.jpg" },
-      { name: "Jwala Narasimha", mantra: "Om Jwala Narasimhaya Namaha", description: "Form radiating divine fire.", bgGradient: "from-red-700 via-orange-900 to-black", imageUrl: "/jwalanarasimha.jpg" }
+      { name: "Lord Narasimha", mantra: "Om Ugram Veeram Mahavishnum", description: "The fierce avatar.", bgGradient: "from-red-900 via-black to-black", imageUrl: "/narasimha.jpg", videoUrl: "/narasimha.mp4" },
+      { name: "Ugra Narasimha", mantra: "Om Ugram Veeram Mahavishnum", description: "Fierce and angry form.", bgGradient: "from-red-900 via-black to-black", imageUrl: "/ugranarasimha.jpg", videoUrl: "/ugranarasimha.mp4" },
+      { name: "Lakshmi Narasimha", mantra: "Om Lakshmi Narasimhaya Namaha", description: "Calm form with Goddess Lakshmi.", bgGradient: "from-orange-800 via-red-900 to-black", imageUrl: "/lakshminarasimha.jpg", videoUrl: "/lakshminarasimha.mp4" },
+      { name: "Yoga Narasimha", mantra: "Om Yoga Narasimhaya Namaha", description: "Form deep in yogic meditation.", bgGradient: "from-amber-800 via-yellow-900 to-black", imageUrl: "/yoganarasimha.jpg", videoUrl: "/yoganarasimha.mp4" },
+      { name: "Jwala Narasimha", mantra: "Om Jwala Narasimhaya Namaha", description: "Form radiating divine fire.", bgGradient: "from-red-700 via-orange-900 to-black", imageUrl: "/jwalanarasimha.jpg", videoUrl: "/jwalanarasimha.mp4" }
     ],
     "Venkateswara": [
-      { name: "Lord Venkateswara", mantra: "Om Namo Venkateshaya", description: "Lord of Seven Hills.", bgGradient: "from-yellow-900 via-amber-950 to-black", imageUrl: "/venkateswara.jpg" },
-      { name: "Venkatachalapati", mantra: "Om Namo Venkateshaya", description: "The Lord of Venkata Hill.", bgGradient: "from-yellow-900 via-amber-950 to-black", imageUrl: "/venkatachalapati.jpg" },
-      { name: "Balaji", mantra: "Om Balaji Namaha", description: "The supreme child-like lord.", bgGradient: "from-amber-800 via-orange-900 to-black", imageUrl: "/balaji.jpg" },
-      { name: "Srinivasa", mantra: "Om Shri Srinivasaya Namaha", description: "The abode of wealth.", bgGradient: "from-yellow-800 via-amber-900 to-black", imageUrl: "/srinivasa.jpg" }
+      { name: "Lord Venkateswara", mantra: "Om Namo Venkateshaya", description: "Lord of Seven Hills.", bgGradient: "from-yellow-900 via-amber-950 to-black", imageUrl: "/venkateswara.jpg", videoUrl: "/venkateswara.mp4" },
+      { name: "Venkatachalapati", mantra: "Om Namo Venkateshaya", description: "The Lord of Venkata Hill.", bgGradient: "from-yellow-900 via-amber-950 to-black", imageUrl: "/venkatachalapati.jpg", videoUrl: "/venkatachalapati.mp4" },
+      { name: "Balaji", mantra: "Om Balaji Namaha", description: "The supreme child-like lord.", bgGradient: "from-amber-800 via-orange-900 to-black", imageUrl: "/balaji.jpg", videoUrl: "/balaji.mp4" },
+      { name: "Srinivasa", mantra: "Om Shri Srinivasaya Namaha", description: "The abode of wealth.", bgGradient: "from-yellow-800 via-amber-900 to-black", imageUrl: "/srinivasa.jpg", videoUrl: "/srinivasa.mp4" }
     ],
     "Jagannatha": [
-      { name: "Lord Jagannatha", mantra: "Om Jagannathaya Namah", description: "Lord of the Universe.", bgGradient: "from-red-800 via-orange-950 to-black", imageUrl: "/jagannath.jpg" },
-      { name: "Balabhadra", mantra: "Om Balabhadraya Namaha", description: "Elder brother of Jagannatha.", bgGradient: "from-stone-700 via-gray-900 to-black", imageUrl: "/balabhadra.jpg" },
-      { name: "Subhadra", mantra: "Om Subhadrayai Namaha", description: "Younger sister of Jagannatha.", bgGradient: "from-yellow-700 via-amber-900 to-black", imageUrl: "/subhadra.jpg" }
+      { name: "Lord Jagannatha", mantra: "Om Jagannathaya Namah", description: "Lord of the Universe.", bgGradient: "from-red-800 via-orange-950 to-black", imageUrl: "/jagannath.jpg", videoUrl: "/jagannath.mp4" },
+      { name: "Balabhadra", mantra: "Om Balabhadraya Namaha", description: "Elder brother of Jagannatha.", bgGradient: "from-stone-700 via-gray-900 to-black", imageUrl: "/balabhadra.jpg", videoUrl: "/balabhadra.mp4" },
+      { name: "Subhadra", mantra: "Om Subhadrayai Namaha", description: "Younger sister of Jagannatha.", bgGradient: "from-yellow-700 via-amber-900 to-black", imageUrl: "/subhadra.jpg", videoUrl: "/subhadra.mp4" }
     ]
   };
 
   const backupImg = "https://placehold.co/300x300/f59e0b/ffffff?text=Om";
 
   // --- STATES ---
-  const [activeCategory, setActiveCategory] = useState("Shiva");
-  const [selectedDeity, setSelectedDeity] = useState(avatarCollections["Shiva"][0]);
+  const [activeCategory, setActiveCategory] = useState("Vishnu");
+  const [selectedDeity, setSelectedDeity] = useState(avatarCollections["Vishnu"][0]);
   
   const [isAartiActive, setIsAartiActive] = useState(false);
   const [bellRinging, setBellRinging] = useState(false);
@@ -165,7 +166,6 @@ export default function AartiView() {
   const [isAnimating, setIsAnimating] = useState(false);
   const [poojaComplete, setPoojaComplete] = useState(false);
 
-  // Dynamic Array that resets animation safely
   const [fallingFlowers, setFallingFlowers] = useState([]);
 
   const poojaSteps = [
@@ -272,12 +272,14 @@ export default function AartiView() {
     <div className={`min-h-screen bg-gradient-to-b ${selectedDeity.bgGradient} text-white py-8 px-4 transition-all duration-1000 relative overflow-hidden`}>
       
       <style>{`
+        /* Flowers will fall entirely within the container limits */
         @keyframes fall { 
           0% { top: -10%; transform: rotate(0deg); opacity: 1; } 
           100% { top: 110%; transform: rotate(360deg); opacity: 0; } 
         }
         .flower-petal { position: absolute; animation: fall 3s linear infinite; z-index: 50; font-size: 1.5rem; pointer-events: none; }
         
+        /* PURE SINGLE LINE VERTICAL SCROLLBAR (2px width) */
         .single-line-scrollbar::-webkit-scrollbar { width: 2px; height: 2px; }
         .single-line-scrollbar::-webkit-scrollbar-track { background: transparent; }
         .single-line-scrollbar::-webkit-scrollbar-thumb { background: rgba(245, 158, 11, 0.8); border-radius: 10px; }
@@ -362,7 +364,7 @@ export default function AartiView() {
               {isPoojaMode ? "Shastriya Vidhi Pooja" : "5D Virtual Sanctum"}
             </span>
 
-            {/* 👈 VIDEO OR IMAGE RENDERER */}
+            {/* 👈 MODIFIED CONDITIONAL RENDERING FOR VIDEO OR IMAGE */}
             <div className="relative z-10 mb-6 flex justify-center items-center">
               <div className={`absolute inset-0 rounded-full blur-3xl transition-all duration-1000 ${isAartiActive || isPoojaMode ? 'bg-amber-500 opacity-70 scale-150' : 'bg-amber-600/30 opacity-30 scale-100'}`}></div>
               
