@@ -22,13 +22,15 @@ app.get('/', (req, res) => {
 
 // Import Routes
 const templeRoutes = require('./routes/templeRoutes');
-const authRoutes = require('./routes/authRoutes'); // 👈 Authentication Routes Added
-const userRoutes = require('./routes/userRoutes'); // 👈 User Data Routes Added
+const authRoutes = require('./routes/authRoutes');
+const userRoutes = require('./routes/userRoutes');
+const featuresRoutes = require('./routes/featuresRoutes'); // 👈 Naye Features ke liye Route
 
 // Mount Routes
 app.use('/api/temples', templeRoutes);
-app.use('/api/auth', authRoutes); // 👈 Auth API mounted at /api/auth
-app.use('/api/users', userRoutes); // 👈 User API mounted at /api/users
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/features', featuresRoutes); // 👈 Mount at /api/features
 
 // Start Server
 app.listen(PORT, () => {
