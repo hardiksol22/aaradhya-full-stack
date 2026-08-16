@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+
 import GlobalSearchBar from '../components/GlobalSearchBar';
 import TempleCard from '../components/TempleCard';
-import { GoogleGenerativeAI } from '@google/generative-ai';
 
 // ======================================================
-// 🌐 PRODUCTION BACKEND API
+// 🌐 API CONFIGURATION
 // ======================================================
 const API_BASE_URL =
   import.meta.env.VITE_API_URL ||
@@ -13,138 +13,96 @@ const API_BASE_URL =
 
 // ======================================================
 // 🤖 GEMINI API
-// ⚠️ For now using Vite environment variable.
-// Better production setup: Gemini should be called
-// through your Node.js backend.
 // ======================================================
-const GEMINI_API_KEY =
-  import.meta.env.VITE_GEMINI_API_KEY || '';
+// IMPORTANT:
+// Do NOT put a real Gemini API key directly in GitHub.
+// Prefer using VITE_GEMINI_API_KEY in local/Vercel env variables.
+const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY || '';
 
-const genAI = GEMINI_API_KEY
-  ? new GoogleGenerativeAI(GEMINI_API_KEY)
-  : null;
-
-// ======================================================
-// 🏛️ HOME VIEW
-// ======================================================
 export default function HomeView() {
 
-  // ====================================================
-  // TEMPLE DATA STATES
-  // ====================================================
-  const [featuredTemples, setFeaturedTemples] =
-    useState([]);
+  // ======================================================
+  // TEMPLE STATES
+  // ======================================================
+  const [featuredTemples, setFeaturedTemples] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [templeError, setTempleError] = useState('');
 
-  const [loading, setLoading] =
-    useState(true);
-
-  const [templeError, setTempleError] =
-    useState('');
-
-  const backupImg =
-    'https://placehold.co/800x600/f59e0b/ffffff?text=Sacred+Circuit';
-
-  // ====================================================
-  // 🤖 AI CHAT STATES
-  // ====================================================
-  const [isAiChatOpen, setIsAiChatOpen] =
-    useState(false);
+  // ======================================================
+  // AI CHAT STATES
+  // ======================================================
+  const [isAiChatOpen, setIsAiChatOpen] = useState(false);
 
   const [messages, setMessages] = useState([
     {
       sender: 'ai',
-      text: 'Namaste! 🙏 Aaradhya AI. Poochiye apna sawaal.'
+      text: 'Namaste! 🙏 Aaradhya AI mein aapka swagat hai. Poochiye apna sawaal.'
     }
   ]);
 
-  const [input, setInput] =
-    useState('');
+  const [input, setInput] = useState('');
+  const [isTyping, setIsTyping] = useState(false);
 
-  const [isTyping, setIsTyping] =
-    useState(false);
+  const chatEndRef = useRef(null);
 
-  const chatEndRef =
-    useRef(null);
-
-  // ====================================================
+  // ======================================================
   // AUTO SCROLL AI CHAT
-  // ====================================================
+  // ======================================================
   useEffect(() => {
-
     if (isAiChatOpen) {
       chatEndRef.current?.scrollIntoView({
         behavior: 'smooth'
       });
     }
-
   }, [messages, isAiChatOpen]);
 
-  // ====================================================
-  // 🏛️ FETCH FEATURED TEMPLES
-  // ====================================================
+  // ======================================================
+  // FETCH FEATURED TEMPLES
+  // ======================================================
   useEffect(() => {
 
     const fetchFeaturedTemples = async () => {
 
       try {
-
         setLoading(true);
         setTempleError('');
 
-        console.log(
-          '🏛️ Fetching temples from:',
-          `${API_BASE_URL}/api/temples`
-        );
+        const apiUrl = `${API_BASE_URL}/api/temples`;
 
-        const response = await fetch(
-          `${API_BASE_URL}/api/temples`
-        );
+        console.log('🛕 Fetching temples:', apiUrl);
+
+        const response = await fetch(apiUrl);
 
         if (!response.ok) {
           throw new Error(
-            `Server error: ${response.status}`
+            `Temple API failed with status ${response.status}`
           );
         }
 
         const data = await response.json();
 
-        console.log(
-          '✅ Temples received:',
-          data
-        );
-
-        // Support both:
-        // [temples]
-        // { temples: [...] }
+        // API should return an array
         if (Array.isArray(data)) {
-
           setFeaturedTemples(data);
-
         } else if (Array.isArray(data.temples)) {
-
           setFeaturedTemples(data.temples);
-
         } else {
-
           setFeaturedTemples([]);
-
         }
 
       } catch (error) {
 
         console.error(
-          '❌ Failed to fetch temples:',
+          '❌ Failed to fetch featured temples:',
           error
         );
 
         setTempleError(
-          'Unable to load temples. Please try again later.'
+          'Unable to load temples right now. Please try again.'
         );
 
       } finally {
-
         setLoading(false);
-
       }
     };
 
@@ -152,69 +110,84 @@ export default function HomeView() {
 
   }, []);
 
-  // ====================================================
-  // 🤖 GENERATE AI RESPONSE
-  // ====================================================
+  // ======================================================
+  // 🤖 GEMINI AI RESPONSE
+  // ======================================================
   const generateAiResponse = async (userText) => {
 
-    // API key not configured
-    if (!genAI) {
-
-      return (
-        'Aaradhya AI is currently being configured. 🙏\n\n' +
-        'Please try again later.'
-      );
-
+    // No API key
+    if (!GEMINI_API_KEY) {
+      return 'Aaradhya AI configuration is not available right now. 🙏';
     }
 
     try {
 
-      const model =
-        genAI.getGenerativeModel({
-          model: 'gemini-1.5-flash'
-        });
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+        {
+          method: 'POST',
 
-      const prompt = `
-You are Aaradhya AI, a respectful Hindu spiritual guide.
+          headers: {
+            'Content-Type': 'application/json'
+          },
 
-The user asks:
+          body: JSON.stringify({
+            contents: [
+              {
+                parts: [
+                  {
+                    text: `
+You are Aaradhya AI, a respectful Hindu spiritual and Indian temple heritage guide.
+
+User question:
 "${userText}"
 
-Answer about Indian temples, Hindu mythology,
-temple history, festivals, aarti, darshan,
-pilgrimage or Indian spiritual heritage.
-
-Rules:
-- Keep the response short.
+Instructions:
+- Answer in easy Hindi or Hinglish.
+- Keep the answer concise.
 - Use bullet points where useful.
-- Reply in Hinglish or easy Hindi.
+- Focus on Indian temples, Hindu mythology, heritage, history, festivals, pilgrimage and spiritual traditions.
 - Be respectful.
-- Do not make up facts.
-`;
+                    `
+                  }
+                ]
+              }
+            ]
+          })
+        }
+      );
 
-      const result =
-        await model.generateContent(prompt);
+      const data = await response.json();
 
-      return result.response.text();
+      if (!response.ok) {
+        console.error('Gemini API Error:', data);
+
+        throw new Error(
+          data?.error?.message ||
+          'Gemini request failed'
+        );
+      }
+
+      const text =
+        data?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+      if (!text) {
+        throw new Error('No AI response received.');
+      }
+
+      return text;
 
     } catch (error) {
 
-      console.error(
-        '❌ Aaradhya AI Error:',
-        error
-      );
+      console.error('❌ AI Error:', error);
 
-      return (
-        'AI response generate nahi ho saka. 🙏\n' +
-        'Kripya thodi der baad dobara try karein.'
-      );
-
+      return 'AI response abhi available nahi hai. Kripya thodi der baad try karein. 🙏';
     }
   };
 
-  // ====================================================
-  // 🤖 SEND AI MESSAGE
-  // ====================================================
+  // ======================================================
+  // SEND AI MESSAGE
+  // ======================================================
   const handleSendMessage = async (e) => {
 
     e.preventDefault();
@@ -225,7 +198,6 @@ Rules:
       return;
     }
 
-    // Add user message
     setMessages((prev) => [
       ...prev,
       {
@@ -237,54 +209,38 @@ Rules:
     setInput('');
     setIsTyping(true);
 
-    try {
+    const aiResponseText =
+      await generateAiResponse(userMsg);
 
-      const aiResponse =
-        await generateAiResponse(userMsg);
+    setMessages((prev) => [
+      ...prev,
+      {
+        sender: 'ai',
+        text: aiResponseText
+      }
+    ]);
 
-      setMessages((prev) => [
-        ...prev,
-        {
-          sender: 'ai',
-          text: aiResponse
-        }
-      ]);
-
-    } catch (error) {
-
-      console.error(
-        '❌ Chat Error:',
-        error
-      );
-
-      setMessages((prev) => [
-        ...prev,
-        {
-          sender: 'ai',
-          text:
-            'Something went wrong. Please try again. 🙏'
-        }
-      ]);
-
-    } finally {
-
-      setIsTyping(false);
-
-    }
+    setIsTyping(false);
   };
 
-  // ====================================================
-  // RETRY TEMPLE API
-  // ====================================================
-  const handleRetryTemples = () => {
-    window.location.reload();
+  // ======================================================
+  // FORMAT AI MESSAGE
+  // ======================================================
+  const formatMessage = (text) => {
+    if (!text) return '';
+
+    return text
+      .replace(
+        /\*\*(.*?)\*\*/g,
+        '<strong>$1</strong>'
+      )
+      .replace(/\n/g, '<br />');
   };
 
-  // ====================================================
+  // ======================================================
   // UI
-  // ====================================================
+  // ======================================================
   return (
-
     <div className="w-full flex flex-col min-h-screen relative overflow-hidden">
 
       {/* ==================================================
@@ -294,49 +250,18 @@ Rules:
         onClick={() =>
           setIsAiChatOpen((prev) => !prev)
         }
-        aria-label={
-          isAiChatOpen
-            ? 'Close Aaradhya AI'
-            : 'Open Aaradhya AI'
-        }
-        className="
-          fixed bottom-6 right-6 z-[100]
-          bg-gray-900 text-white
-          p-3 rounded-full
-          shadow-2xl
-          hover:scale-110
-          transition-all duration-300
-          border border-amber-500
-          group
-          flex items-center gap-0
-          hover:gap-2
-        "
+        className="fixed bottom-6 right-6 z-[100] bg-gray-900 text-white p-3 rounded-full shadow-2xl hover:scale-110 transition-all duration-300 border border-amber-500 group flex items-center gap-0 hover:gap-2"
+        aria-label="Aaradhya AI"
       >
-
         <span className="text-lg">
           {isAiChatOpen ? '✖️' : '🤖'}
         </span>
 
         {!isAiChatOpen && (
-
-          <span
-            className="
-              max-w-0
-              overflow-hidden
-              whitespace-nowrap
-              group-hover:max-w-xs
-              transition-all duration-500
-              ease-in-out
-              font-bold
-              text-amber-500
-              text-xs
-            "
-          >
+          <span className="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-500 ease-in-out font-bold text-amber-500 text-xs">
             Ask AI
           </span>
-
         )}
-
       </button>
 
       {/* ==================================================
@@ -344,207 +269,81 @@ Rules:
       ================================================== */}
       {isAiChatOpen && (
 
-        <div
-          className="
-            fixed
-            bottom-20
-            right-4
-            md:right-6
-            w-[85vw]
-            md:w-[280px]
-            h-[320px]
-            bg-white
-            rounded-2xl
-            shadow-[0_0_25px_rgba(0,0,0,0.2)]
-            z-[100]
-            flex
-            flex-col
-            border
-            border-gray-200
-            overflow-hidden
-            animate-fade-in-up
-          "
-        >
+        <div className="fixed bottom-20 right-4 md:right-6 w-[85vw] md:w-[320px] h-[380px] bg-white rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.2)] z-[100] flex flex-col border border-gray-200 overflow-hidden">
 
-          {/* AI Header */}
-          <div
-            className="
-              bg-gray-900
-              p-2
-              flex
-              items-center
-              justify-between
-              shadow-md
-            "
-          >
+          {/* HEADER */}
+          <div className="bg-gray-900 p-3 flex items-center justify-between shadow-md">
 
             <div className="flex items-center gap-2">
 
-              <div
-                className="
-                  w-6 h-6
-                  bg-amber-500
-                  rounded-full
-                  flex items-center
-                  justify-center
-                  text-sm
-                "
-              >
+              <div className="w-8 h-8 bg-amber-500 rounded-full flex items-center justify-center">
                 🤖
               </div>
 
               <div>
-
-                <h3
-                  className="
-                    text-white
-                    font-bold
-                    text-[12px]
-                    leading-tight
-                  "
-                >
+                <h3 className="text-white font-bold text-sm">
                   Aaradhya AI
                 </h3>
 
-                <p
-                  className="
-                    text-amber-400
-                    text-[8px]
-                    font-medium
-                    flex items-center
-                    gap-1
-                  "
-                >
+                <p className="text-amber-400 text-[9px] font-medium flex items-center gap-1">
 
-                  <span
-                    className="
-                      w-1.5 h-1.5
-                      bg-green-500
-                      rounded-full
-                      animate-pulse
-                    "
-                  ></span>
+                  <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
 
                   Online
-
                 </p>
-
               </div>
 
             </div>
 
             <button
-              onClick={() =>
-                setIsAiChatOpen(false)
-              }
-              aria-label="Close AI chat"
-              className="
-                text-gray-400
-                hover:text-white
-                transition-colors
-              "
+              onClick={() => setIsAiChatOpen(false)}
+              className="text-gray-400 hover:text-white"
+              aria-label="Close AI"
             >
-
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M6 18L18 6M6 6l12 12"
-                />
-
-              </svg>
-
+              ✕
             </button>
 
           </div>
 
-          {/* AI Messages */}
-          <div
-            className="
-              flex-1
-              overflow-y-auto
-              p-2
-              bg-gray-50
-              space-y-2
-            "
-          >
+          {/* CHAT AREA */}
+          <div className="flex-1 overflow-y-auto p-3 bg-gray-50 space-y-3">
 
-            {messages.map((msg, index) => (
+            {messages.map((msg, idx) => (
 
               <div
-                key={index}
-                className={`
-                  flex
-                  ${
-                    msg.sender === 'user'
-                      ? 'justify-end'
-                      : 'justify-start'
-                  }
-                `}
+                key={idx}
+                className={`flex ${
+                  msg.sender === 'user'
+                    ? 'justify-end'
+                    : 'justify-start'
+                }`}
               >
 
                 <div
-                  className={`
-                    max-w-[90%]
-                    p-2
-                    rounded-xl
-                    text-[11px]
-                    leading-snug
-                    shadow-sm
-                    ${
-                      msg.sender === 'user'
-                        ? 'bg-amber-600 text-white rounded-br-none'
-                        : 'bg-white border border-gray-200 text-gray-800 rounded-bl-none'
-                    }
-                  `}
+                  className={`max-w-[90%] p-2.5 rounded-xl text-[11px] leading-snug shadow-sm ${
+                    msg.sender === 'user'
+                      ? 'bg-amber-600 text-white rounded-br-none'
+                      : 'bg-white border border-gray-200 text-gray-800 rounded-bl-none'
+                  }`}
                 >
-
                   <div
                     dangerouslySetInnerHTML={{
-                      __html: msg.text
-                        .replace(
-                          /\*\*(.*?)\*\*/g,
-                          '<strong>$1</strong>'
-                        )
-                        .replace(
-                          /\n/g,
-                          '<br/>'
-                        )
+                      __html: formatMessage(msg.text)
                     }}
                   />
-
                 </div>
 
               </div>
 
             ))}
 
-            {/* Typing */}
+            {/* TYPING */}
             {isTyping && (
 
               <div className="flex justify-start">
 
-                <div
-                  className="
-                    bg-white
-                    border
-                    border-gray-200
-                    text-gray-500
-                    p-2
-                    rounded-xl
-                    rounded-bl-none
-                    text-[10px]
-                    font-medium
-                  "
-                >
-                  Typing...
+                <div className="bg-white border border-gray-200 text-gray-500 p-2 rounded-xl rounded-bl-none text-[10px] font-medium">
+                  🤖 Typing...
                 </div>
 
               </div>
@@ -555,19 +354,12 @@ Rules:
 
           </div>
 
-          {/* AI Input */}
-          <div
-            className="
-              p-1.5
-              bg-white
-              border-t
-              border-gray-200
-            "
-          >
+          {/* INPUT */}
+          <div className="p-2 bg-white border-t border-gray-200">
 
             <form
               onSubmit={handleSendMessage}
-              className="flex gap-1.5"
+              className="flex gap-2"
             >
 
               <input
@@ -576,40 +368,15 @@ Rules:
                 onChange={(e) =>
                   setInput(e.target.value)
                 }
-                placeholder="Ask about temples..."
+                placeholder="Temple ke baare mein poochiye..."
+                className="flex-1 px-3 py-2 bg-gray-100 rounded-lg text-[11px] focus:bg-white focus:ring-1 focus:ring-amber-500 focus:outline-none"
                 disabled={isTyping}
-                className="
-                  flex-1
-                  px-2
-                  py-1.5
-                  bg-gray-100
-                  rounded-md
-                  text-[11px]
-                  focus:bg-white
-                  focus:ring-1
-                  focus:ring-amber-500
-                  focus:outline-none
-                  disabled:opacity-60
-                "
               />
 
               <button
                 type="submit"
-                disabled={
-                  !input.trim() ||
-                  isTyping
-                }
-                className="
-                  bg-gray-900
-                  hover:bg-black
-                  text-white
-                  px-2.5
-                  py-1.5
-                  rounded-md
-                  transition-all
-                  disabled:opacity-50
-                  text-[11px]
-                "
+                disabled={!input.trim() || isTyping}
+                className="bg-gray-900 hover:bg-black text-white px-3 py-2 rounded-lg transition-all disabled:opacity-50"
               >
                 ✨
               </button>
@@ -619,184 +386,71 @@ Rules:
           </div>
 
         </div>
-
       )}
 
       {/* ==================================================
           🛕 HERO SECTION
       ================================================== */}
-      <div
-        className="
-          relative
-          bg-amber-600
-          w-full
-          h-[550px]
-          flex
-          items-center
-          justify-center
-        "
-      >
+      <section className="relative bg-amber-600 w-full h-[550px] flex items-center justify-center">
 
-        <div
-          className="
-            absolute
-            inset-0
-            bg-black/50
-            z-10
-          "
-        ></div>
+        <div className="absolute inset-0 bg-black/50 z-10" />
 
         <img
           src="https://images.unsplash.com/photo-1599839619722-39751411ea63?auto=format&fit=crop&q=80&w=1920"
           alt="Indian Temple Heritage"
-          className="
-            absolute
-            inset-0
-            w-full
-            h-full
-            object-cover
-          "
+          className="absolute inset-0 w-full h-full object-cover"
         />
 
-        <div
-          className="
-            relative
-            z-20
-            text-center
-            px-4
-            max-w-4xl
-            mx-auto
-            flex
-            flex-col
-            items-center
-            mt-10
-          "
-        >
+        <div className="relative z-20 text-center px-4 max-w-4xl mx-auto flex flex-col items-center mt-10">
 
-          <span
-            className="
-              text-amber-400
-              font-bold
-              tracking-widest
-              uppercase
-              text-sm
-              mb-4
-              bg-black/30
-              px-4
-              py-1
-              rounded-full
-              backdrop-blur-sm
-              border
-              border-amber-400/30
-            "
-          >
+          <span className="text-amber-400 font-bold tracking-widest uppercase text-sm mb-4 bg-black/30 px-4 py-1 rounded-full backdrop-blur-sm border border-amber-400/30">
             India Temple Heritage Portal
           </span>
 
-          <h1
-            className="
-              text-4xl
-              md:text-6xl
-              font-extrabold
-              text-white
-              mb-6
-              drop-shadow-lg
-              leading-tight
-            "
-          >
+          <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-6 drop-shadow-lg leading-tight">
             Discover the Divine Spirit of India
           </h1>
 
-          <p
-            className="
-              text-lg
-              md:text-xl
-              text-gray-200
-              mb-8
-              max-w-2xl
-              drop-shadow-md
-            "
-          >
+          <p className="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl drop-shadow-md">
             Explore authentic information, darshan timings,
-            and guidelines for sacred temples across the country.
+            heritage, mythology and guidelines for sacred
+            temples across India.
           </p>
 
           <GlobalSearchBar />
 
         </div>
-
-      </div>
+      </section>
 
       {/* ==================================================
           🛕 FEATURED TEMPLES
       ================================================== */}
-      <div
-        className="
-          py-16
-          bg-gray-50
-          w-full
-        "
-      >
+      <section className="py-16 bg-gray-50 w-full">
 
-        <div
-          className="
-            max-w-7xl
-            mx-auto
-            px-4
-            sm:px-6
-            lg:px-8
-          "
-        >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          {/* Section Header */}
-          <div
-            className="
-              flex
-              justify-between
-              items-end
-              mb-10
-            "
-          >
+          <div className="flex justify-between items-end mb-10">
 
             <div>
 
-              <h2
-                className="
-                  text-3xl
-                  font-bold
-                  text-gray-900
-                  mb-2
-                "
-              >
+              <h2 className="text-3xl font-bold text-gray-900 mb-2">
                 Featured Temples
               </h2>
 
               <p className="text-gray-500">
-                Explore all our sacred destinations across India.
+                Explore sacred destinations across India.
               </p>
 
             </div>
 
             <Link
               to="/temples"
-              className="
-                hidden
-                md:flex
-                items-center
-                gap-2
-                text-amber-600
-                font-semibold
-                hover:text-amber-700
-                hover:underline
-                transition-all
-              "
+              className="hidden md:flex items-center gap-2 text-amber-600 font-semibold hover:text-amber-700 hover:underline transition-all"
             >
               Search & Filter
-
               <span className="text-xl">
                 →
               </span>
-
             </Link>
 
           </div>
@@ -806,18 +460,15 @@ Rules:
           ================================================== */}
           {loading && (
 
-            <div
-              className="
-                text-center
-                py-10
-                text-gray-500
-              "
-            >
-              <div className="text-3xl mb-3">
+            <div className="text-center py-16">
+
+              <div className="text-5xl mb-4 animate-pulse">
                 🛕
               </div>
 
-              Loading sacred temples...
+              <p className="text-gray-500">
+                Loading sacred temples...
+              </p>
 
             </div>
 
@@ -828,61 +479,54 @@ Rules:
           ================================================== */}
           {!loading && templeError && (
 
-            <div
-              className="
-                text-center
-                py-10
-              "
-            >
+            <div className="max-w-xl mx-auto text-center py-12">
 
-              <div
-                className="
-                  inline-block
-                  bg-red-50
-                  border
-                  border-red-100
-                  text-red-600
-                  px-6
-                  py-4
-                  rounded-xl
-                "
-              >
-                {templeError}
+              <div className="bg-red-50 border border-red-200 rounded-2xl p-6">
+
+                <div className="text-4xl mb-3">
+                  ⚠️
+                </div>
+
+                <h3 className="font-bold text-red-700 mb-2">
+                  Unable to Load Temples
+                </h3>
+
+                <p className="text-red-600 text-sm mb-4">
+                  {templeError}
+                </p>
+
+                <button
+                  onClick={() =>
+                    window.location.reload()
+                  }
+                  className="bg-amber-600 hover:bg-amber-700 text-white px-5 py-2 rounded-lg font-semibold"
+                >
+                  Try Again
+                </button>
+
               </div>
-
-              <button
-                onClick={handleRetryTemples}
-                className="
-                  block
-                  mx-auto
-                  mt-4
-                  text-amber-600
-                  font-semibold
-                  hover:underline
-                "
-              >
-                Try Again
-              </button>
 
             </div>
 
           )}
 
           {/* ==================================================
-              EMPTY STATE
+              EMPTY
           ================================================== */}
           {!loading &&
             !templeError &&
             featuredTemples.length === 0 && (
 
-              <div
-                className="
-                  text-center
-                  py-10
-                  text-gray-500
-                "
-              >
-                No temples found.
+              <div className="text-center py-12">
+
+                <div className="text-5xl mb-4">
+                  🛕
+                </div>
+
+                <p className="text-gray-500">
+                  No temples found.
+                </p>
+
               </div>
 
             )}
@@ -894,15 +538,7 @@ Rules:
             !templeError &&
             featuredTemples.length > 0 && (
 
-              <div
-                className="
-                  grid
-                  grid-cols-1
-                  sm:grid-cols-2
-                  lg:grid-cols-4
-                  gap-6
-                "
-              >
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
                 {featuredTemples.map((temple) => (
 
@@ -910,13 +546,7 @@ Rules:
                     key={temple._id || temple.id}
                     temple={{
                       ...temple,
-                      id:
-                        temple._id ||
-                        temple.id,
-                      image:
-                        temple.image ||
-                        temple.imageUrl ||
-                        backupImg
+                      id: temple._id || temple.id
                     }}
                   />
 
@@ -928,7 +558,7 @@ Rules:
 
         </div>
 
-      </div>
+      </section>
 
     </div>
   );
