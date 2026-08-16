@@ -1,13 +1,20 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-// 🌐 Production Backend API
-const API_BASE_URL = 'https://aaradhya-backend-6e1e.onrender.com';
+// ======================================================
+// 🌐 PRODUCTION BACKEND
+// ======================================================
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL ||
+  'https://aaradhya-backend-6e1e.onrender.com';
 
 export default function GreetingView() {
   const navigate = useNavigate();
   const videoRef = useRef(null);
 
+  // ====================================================
+  // 🔐 AUTH STATES
+  // ====================================================
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [isLogin, setIsLogin] = useState(true);
 
@@ -20,45 +27,64 @@ export default function GreetingView() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // Video muted by default for autoplay
+  // ====================================================
+  // 🎬 VIDEO AUDIO STATE
+  // ====================================================
   const [isMuted, setIsMuted] = useState(true);
 
-  // Control video audio
+  // ====================================================
+  // 🎬 CONTROL VIDEO AUDIO
+  // ====================================================
   useEffect(() => {
     if (videoRef.current) {
       videoRef.current.muted = isMuted;
     }
   }, [isMuted]);
 
-  // If already logged in, go to home
+  // ====================================================
+  // 🔑 CHECK EXISTING LOGIN
+  // ====================================================
   useEffect(() => {
     const token = localStorage.getItem('token');
 
     if (token) {
-      navigate('/home');
+      navigate('/home', { replace: true });
     }
   }, [navigate]);
 
-  // Handle input changes
+  // ====================================================
+  // 📝 HANDLE INPUT CHANGE
+  // ====================================================
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value
+    }));
+
+    // Remove previous error while typing
+    if (error) {
+      setError('');
+    }
   };
 
-  // Login / Register
+  // ====================================================
+  // 🔐 LOGIN / REGISTER
+  // ====================================================
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     setError('');
     setLoading(true);
 
-    const endpoint = isLogin ? '/login' : '/register';
+    const endpoint = isLogin
+      ? '/login'
+      : '/register';
 
     try {
       console.log(
-        `🔗 Sending ${isLogin ? 'LOGIN' : 'REGISTER'} request to:`,
+        '🔐 Auth request:',
         `${API_BASE_URL}/api/auth${endpoint}`
       );
 
@@ -73,68 +99,111 @@ export default function GreetingView() {
         }
       );
 
-      // Try to read JSON response
-      const data = await response.json();
+      // ==================================================
+      // 📦 READ RESPONSE
+      // ==================================================
+      let data = {};
 
+      try {
+        data = await response.json();
+      } catch {
+        data = {};
+      }
+
+      // ==================================================
+      // ❌ SERVER ERROR
+      // ==================================================
       if (!response.ok) {
         throw new Error(
-          data.message || 'Something went wrong. Please try again.'
+          data.message ||
+          `Request failed with status ${response.status}`
         );
       }
 
-      // =========================
-      // LOGIN SUCCESS
-      // =========================
+      // ==================================================
+      // ✅ LOGIN SUCCESS
+      // ==================================================
       if (isLogin) {
-        if (!data.token || !data.user) {
-          throw new Error('Invalid login response from server.');
+        if (!data.token) {
+          throw new Error(
+            'Login successful, but authentication token was not received.'
+          );
         }
 
-        localStorage.setItem('token', data.token);
-        localStorage.setItem('userName', data.user.name);
-        localStorage.setItem('userEmail', data.user.email);
-
-        // Go to home
-        window.location.href = '/home';
-
-      } else {
-        // =========================
-        // REGISTER SUCCESS
-        // =========================
-        alert(
-          'Registration Successful! Please login to continue. 🙏'
+        localStorage.setItem(
+          'token',
+          data.token
         );
 
-        // Switch to login
-        setIsLogin(true);
+        if (data.user?.name) {
+          localStorage.setItem(
+            'userName',
+            data.user.name
+          );
+        }
 
-        // Keep email but clear password/name
+        if (data.user?.email) {
+          localStorage.setItem(
+            'userEmail',
+            data.user.email
+          );
+        }
+
+        // Close modal
+        setShowAuthModal(false);
+
+        // Reset form
         setFormData({
           name: '',
-          email: formData.email,
+          email: '',
           password: ''
         });
+
+        // Go to Home
+        window.location.href = '/home';
+
+        return;
       }
+
+      // ==================================================
+      // ✅ REGISTER SUCCESS
+      // ==================================================
+      alert(
+        'Registration Successful! Please login to continue. 🙏'
+      );
+
+      setIsLogin(true);
+
+      setFormData({
+        name: '',
+        email: formData.email,
+        password: ''
+      });
+
+      setError('');
 
     } catch (err) {
-      console.error('❌ Authentication Error:', err);
 
-      if (err instanceof TypeError) {
-        setError(
-          'Unable to connect to server. Please check your internet connection.'
-        );
-      } else {
-        setError(
-          err.message || 'Something went wrong. Please try again.'
-        );
-      }
+      console.error(
+        '❌ Authentication Error:',
+        err
+      );
+
+      setError(
+        err.message ||
+        'Something went wrong. Please try again.'
+      );
 
     } finally {
+
       setLoading(false);
+
     }
   };
 
-  // Open Login
+  // ====================================================
+  // 🔓 OPEN LOGIN
+  // ====================================================
   const openLogin = () => {
     setShowAuthModal(true);
     setIsLogin(true);
@@ -142,12 +211,27 @@ export default function GreetingView() {
     setIsMuted(true);
   };
 
-  // Open Register
-  const openRegister = () => {
-    setShowAuthModal(true);
-    setIsLogin(false);
+  // ====================================================
+  // 🔄 SWITCH LOGIN / REGISTER
+  // ====================================================
+  const switchAuthMode = () => {
+    setIsLogin((prev) => !prev);
     setError('');
-    setIsMuted(true);
+
+    setFormData((prev) => ({
+      ...prev,
+      password: ''
+    }));
+  };
+
+  // ====================================================
+  // ❌ CLOSE MODAL
+  // ====================================================
+  const closeModal = () => {
+    if (loading) return;
+
+    setShowAuthModal(false);
+    setError('');
 
     setFormData({
       name: '',
@@ -156,12 +240,15 @@ export default function GreetingView() {
     });
   };
 
+  // ====================================================
+  // 🎨 UI
+  // ====================================================
   return (
     <div className="min-h-screen relative flex items-center justify-center bg-black overflow-hidden font-sans">
 
-      {/* =========================================
-          VIDEO BACKGROUND
-      ========================================= */}
+      {/* ==================================================
+          🎬 VIDEO BACKGROUND
+      ================================================== */}
       <div className="absolute inset-0 z-0">
 
         <video
@@ -170,6 +257,7 @@ export default function GreetingView() {
           loop
           muted={isMuted}
           playsInline
+          preload="auto"
           className="w-full h-full object-cover"
         >
           <source
@@ -184,27 +272,91 @@ export default function GreetingView() {
           />
         </video>
 
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/70 pointer-events-none"></div>
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black/50 pointer-events-none"></div>
+
+        {/* Bottom Gradient */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/70 pointer-events-none"></div>
+
       </div>
 
-      {/* =========================================
-          TOP NAVIGATION
-      ========================================= */}
-      <div className="absolute top-0 left-0 w-full p-6 flex justify-between items-center z-20">
+      {/* ==================================================
+          🧭 TOP NAVIGATION
+      ================================================== */}
+      <div
+        className="
+          absolute
+          top-0
+          left-0
+          w-full
+          p-6
+          flex
+          justify-between
+          items-center
+          z-20
+        "
+      >
 
-        {/* Mute / Unmute */}
+        {/* 🔊 MUTE BUTTON */}
         <button
-          onClick={() => setIsMuted(!isMuted)}
-          className="bg-black/50 hover:bg-black/70 text-white w-12 h-12 rounded-full flex items-center justify-center text-xl backdrop-blur-md border border-white/20 transition-all shadow-lg hover:scale-105"
-          title={isMuted ? 'Unmute Audio' : 'Mute Audio'}
+          type="button"
+          onClick={() =>
+            setIsMuted((prev) => !prev)
+          }
+          className="
+            bg-black/50
+            hover:bg-black/70
+            text-white
+            w-12
+            h-12
+            rounded-full
+            flex
+            items-center
+            justify-center
+            text-xl
+            backdrop-blur-md
+            border
+            border-white/20
+            transition-all
+            shadow-lg
+            hover:scale-105
+          "
+          title={
+            isMuted
+              ? 'Unmute Audio'
+              : 'Mute Audio'
+          }
+          aria-label={
+            isMuted
+              ? 'Unmute Audio'
+              : 'Mute Audio'
+          }
         >
           {isMuted ? '🔇' : '🔊'}
         </button>
 
-        {/* Login */}
+        {/* 🔐 LOGIN BUTTON */}
         <button
+          type="button"
           onClick={openLogin}
-          className="bg-amber-600/90 hover:bg-amber-500 text-white px-6 py-2.5 rounded-full font-bold transition-all shadow-lg hover:shadow-[0_0_20px_rgba(245,158,11,0.5)] flex items-center gap-2 backdrop-blur-sm border border-amber-500/50"
+          className="
+            bg-amber-600/90
+            hover:bg-amber-500
+            text-white
+            px-6
+            py-2.5
+            rounded-full
+            font-bold
+            transition-all
+            shadow-lg
+            hover:shadow-[0_0_20px_rgba(245,158,11,0.5)]
+            flex
+            items-center
+            gap-2
+            backdrop-blur-sm
+            border
+            border-amber-500/50
+          "
         >
           <span>🔒</span>
           Login
@@ -212,54 +364,110 @@ export default function GreetingView() {
 
       </div>
 
-      {/* =========================================
-          AUTH MODAL
-      ========================================= */}
+      {/* ==================================================
+          🔐 AUTH MODAL
+      ================================================== */}
       {showAuthModal && (
 
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div
+          className="
+            fixed
+            inset-0
+            z-50
+            flex
+            items-center
+            justify-center
+            p-4
+            bg-black/80
+            backdrop-blur-md
+          "
+        >
 
-          <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden relative border border-gray-200">
+          {/* Modal */}
+          <div
+            className="
+              bg-white
+              w-full
+              max-w-md
+              rounded-3xl
+              shadow-2xl
+              overflow-hidden
+              relative
+              border
+              border-gray-200
+            "
+          >
 
-            {/* Close */}
+            {/* ❌ CLOSE BUTTON */}
             <button
-              onClick={() => {
-                setShowAuthModal(false);
-                setError('');
-              }}
-              className="absolute top-4 right-4 text-gray-400 hover:text-gray-800 bg-gray-100 hover:bg-gray-200 p-2 rounded-full transition-colors z-10"
+              type="button"
+              onClick={closeModal}
+              disabled={loading}
+              className="
+                absolute
+                top-4
+                right-4
+                text-gray-400
+                hover:text-gray-800
+                bg-gray-100
+                hover:bg-gray-200
+                p-2
+                rounded-full
+                transition-colors
+                z-10
+                disabled:opacity-50
+              "
+              aria-label="Close authentication modal"
             >
+
               <svg
                 className="w-5 h-5"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
+
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth="2"
                   d="M6 18L18 6M6 6l12 12"
                 />
+
               </svg>
+
             </button>
 
             <div className="p-8">
 
-              {/* Header */}
+              {/* ==================================================
+                  HEADER
+              ================================================== */}
               <div className="text-center mb-8">
 
                 <span className="text-4xl mb-2 block">
                   🛕
                 </span>
 
-                <h2 className="text-3xl font-extrabold text-gray-900">
+                <h2
+                  className="
+                    text-3xl
+                    font-extrabold
+                    text-gray-900
+                  "
+                >
                   {isLogin
                     ? 'Welcome Back'
                     : 'Begin Journey'}
                 </h2>
 
-                <p className="mt-2 text-gray-500 text-sm">
+                <p
+                  className="
+                    mt-2
+                    text-gray-500
+                    text-sm
+                  "
+                >
                   {isLogin
                     ? 'Sign in to access your spiritual itinerary.'
                     : 'Register to save your favorite temples & aartis.'}
@@ -267,24 +475,52 @@ export default function GreetingView() {
 
               </div>
 
-              {/* Error */}
+              {/* ==================================================
+                  ERROR MESSAGE
+              ================================================== */}
               {error && (
-                <div className="bg-red-50 text-red-600 p-3 rounded-lg text-sm mb-5 text-center font-medium border border-red-100">
+
+                <div
+                  className="
+                    bg-red-50
+                    text-red-600
+                    p-3
+                    rounded-lg
+                    text-sm
+                    mb-5
+                    text-center
+                    font-medium
+                    border
+                    border-red-100
+                  "
+                >
                   {error}
                 </div>
+
               )}
 
-              {/* Form */}
+              {/* ==================================================
+                  FORM
+              ================================================== */}
               <form
                 onSubmit={handleSubmit}
                 className="space-y-5"
               >
 
-                {/* Name - Register only */}
+                {/* NAME - REGISTER ONLY */}
                 {!isLogin && (
+
                   <div>
 
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">
+                    <label
+                      className="
+                        block
+                        text-sm
+                        font-semibold
+                        text-gray-700
+                        mb-1
+                      "
+                    >
                       Full Name
                     </label>
 
@@ -294,17 +530,41 @@ export default function GreetingView() {
                       required
                       value={formData.name}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all outline-none"
+                      autoComplete="name"
+                      className="
+                        w-full
+                        px-4
+                        py-3
+                        bg-gray-50
+                        border
+                        border-gray-200
+                        rounded-xl
+                        focus:bg-white
+                        focus:ring-2
+                        focus:ring-amber-500
+                        focus:border-amber-500
+                        transition-all
+                        outline-none
+                      "
                       placeholder="Aarav Sharma"
                     />
 
                   </div>
+
                 )}
 
-                {/* Email */}
+                {/* EMAIL */}
                 <div>
 
-                  <label className="block text-sm font-semibold text-gray-700 mb-1">
+                  <label
+                    className="
+                      block
+                      text-sm
+                      font-semibold
+                      text-gray-700
+                      mb-1
+                    "
+                  >
                     Email Address
                   </label>
 
@@ -314,16 +574,39 @@ export default function GreetingView() {
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all outline-none"
+                    autoComplete="email"
+                    className="
+                      w-full
+                      px-4
+                      py-3
+                      bg-gray-50
+                      border
+                      border-gray-200
+                      rounded-xl
+                      focus:bg-white
+                      focus:ring-2
+                      focus:ring-amber-500
+                      focus:border-amber-500
+                      transition-all
+                      outline-none
+                    "
                     placeholder="you@example.com"
                   />
 
                 </div>
 
-                {/* Password */}
+                {/* PASSWORD */}
                 <div>
 
-                  <label className="block text-sm font-semibold text-gray-700 mb-1">
+                  <label
+                    className="
+                      block
+                      text-sm
+                      font-semibold
+                      text-gray-700
+                      mb-1
+                    "
+                  >
                     Password
                   </label>
 
@@ -331,48 +614,111 @@ export default function GreetingView() {
                     type="password"
                     name="password"
                     required
-                    minLength="6"
+                    minLength={6}
                     value={formData.password}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all outline-none"
+                    autoComplete={
+                      isLogin
+                        ? 'current-password'
+                        : 'new-password'
+                    }
+                    className="
+                      w-full
+                      px-4
+                      py-3
+                      bg-gray-50
+                      border
+                      border-gray-200
+                      rounded-xl
+                      focus:bg-white
+                      focus:ring-2
+                      focus:ring-amber-500
+                      focus:border-amber-500
+                      transition-all
+                      outline-none
+                    "
                     placeholder="••••••••"
                   />
 
                 </div>
 
-                {/* Submit */}
+                {/* SUBMIT */}
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-amber-600 hover:bg-amber-700 disabled:bg-amber-400 text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 flex justify-center items-center mt-2"
+                  className="
+                    w-full
+                    bg-amber-600
+                    hover:bg-amber-700
+                    text-white
+                    font-bold
+                    py-3.5
+                    px-4
+                    rounded-xl
+                    transition-all
+                    shadow-lg
+                    hover:shadow-xl
+                    hover:-translate-y-0.5
+                    flex
+                    justify-center
+                    items-center
+                    mt-2
+                    disabled:opacity-60
+                    disabled:cursor-not-allowed
+                    disabled:hover:translate-y-0
+                  "
                 >
-                  {loading
-                    ? '⏳ Processing...'
-                    : isLogin
+
+                  {loading ? (
+                    <>
+                      <span className="mr-2">
+                        ⏳
+                      </span>
+                      Processing...
+                    </>
+                  ) : (
+                    isLogin
                       ? 'Sign In'
-                      : 'Create Account'}
+                      : 'Create Account'
+                  )}
+
                 </button>
 
               </form>
 
-              {/* Switch Login/Register */}
-              <div className="mt-8 text-center pt-6 border-t border-gray-100">
+              {/* ==================================================
+                  SWITCH LOGIN / REGISTER
+              ================================================== */}
+              <div
+                className="
+                  mt-8
+                  text-center
+                  pt-6
+                  border-t
+                  border-gray-100
+                "
+              >
 
                 <p className="text-gray-600 text-sm">
 
                   {isLogin
                     ? "Don't have an account?"
-                    : "Already have an account?"}
+                    : 'Already have an account?'}
 
                   {' '}
 
                   <button
-                    onClick={() => {
-                      setIsLogin(!isLogin);
-                      setError('');
-                    }}
                     type="button"
-                    className="text-amber-600 hover:text-amber-700 font-bold ml-1 transition-colors"
+                    onClick={switchAuthMode}
+                    disabled={loading}
+                    className="
+                      text-amber-600
+                      hover:text-amber-700
+                      font-bold
+                      ml-1
+                      transition-colors
+                      disabled:opacity-50
+                    "
                   >
                     {isLogin
                       ? 'Sign up here'
@@ -384,8 +730,11 @@ export default function GreetingView() {
               </div>
 
             </div>
+
           </div>
+
         </div>
+
       )}
 
     </div>
